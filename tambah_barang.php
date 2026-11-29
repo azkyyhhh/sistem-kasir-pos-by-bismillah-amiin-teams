@@ -200,6 +200,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       margin-bottom: 16px;
       border: 1px solid #f6bebe;
     }
+
+    /* Media Queries Responsif */
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .form-wrapper { padding: 20px 14px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>

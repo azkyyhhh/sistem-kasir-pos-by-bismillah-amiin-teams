@@ -341,6 +341,23 @@ if (isset($_GET['error'])) {
       padding: 48px 16px;
       color: var(--text-muted);
     }
+
+    /* Media Queries Responsif */
+    @media (max-width: 768px) {
+      body { padding: 16px 12px; }
+      header.top-nav { flex-direction: column; align-items: flex-start; }
+      .nav-actions { width: 100%; justify-content: flex-start; }
+      .filter-card { flex-direction: column; align-items: stretch; }
+      .search-group { width: 100%; }
+      .search-input { min-width: 100%; }
+      .filter-select { width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .nav-actions { flex-direction: column; width: 100%; }
+      .nav-actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>

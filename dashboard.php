@@ -157,6 +157,15 @@ try {
       background: var(--danger);
       color: #fff;
     }
+
+    /* Media Queries Responsif */
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .card { padding: 20px 16px; }
+      .quick-stats { grid-template-columns: 1fr; }
+      .profile-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .btn-logout { width: 100%; }
+    }
   </style>
 </head>
 <body>
