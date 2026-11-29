@@ -5,23 +5,7 @@ require_login();
 $u = current_user();
 $isOwner = ($u['role'] ?? '') === 'owner';
 
-// Pastikan tabel barang sudah ada di database
-try {
-    db()->exec("CREATE TABLE IF NOT EXISTS `barang` (
-      `id` INT AUTO_INCREMENT PRIMARY KEY,
-      `kode_barang` VARCHAR(50) NOT NULL UNIQUE,
-      `nama_barang` VARCHAR(150) NOT NULL,
-      `kategori` VARCHAR(50) NOT NULL DEFAULT 'Umum',
-      `harga_beli` DECIMAL(12, 2) NOT NULL DEFAULT 0,
-      `harga_jual` DECIMAL(12, 2) NOT NULL DEFAULT 0,
-      `stok` INT NOT NULL DEFAULT 0,
-      `satuan` VARCHAR(20) NOT NULL DEFAULT 'pcs',
-      `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-      `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
-} catch (Exception $e) {
-    // Abaikan jika terjadi error izin skema
-}
+
 
 // Parameter pencarian & filter
 $cari = trim($_GET['cari'] ?? '');

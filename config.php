@@ -21,10 +21,11 @@ if (file_exists($envFile)) {
 }
 
 // Gunakan dari .env, atau default jika tidak ada
+define('DB_DRIVER', $_ENV['DB_DRIVER'] ?? 'mysql');
 define('DB_HOST', $_ENV['DB_HOST'] ?? '127.0.0.1');
-define('DB_PORT', (int)($_ENV['DB_PORT'] ?? 3306));
-define('DB_NAME', $_ENV['DB_NAME'] ?? 'amanah_store');
-define('DB_USER', $_ENV['DB_USER'] ?? 'root');
+define('DB_PORT', (int)($_ENV['DB_PORT'] ?? (DB_DRIVER === 'pgsql' ? 5432 : 3306)));
+define('DB_NAME', $_ENV['DB_NAME'] ?? (DB_DRIVER === 'pgsql' ? 'postgres' : 'amanah_store'));
+define('DB_USER', $_ENV['DB_USER'] ?? (DB_DRIVER === 'pgsql' ? 'postgres' : 'root'));
 define('DB_PASS', $_ENV['DB_PASS'] ?? ''); // Di GitHub selalu kosong & aman!
     
 // --- Sesi: cookie tidak bisa dibaca JavaScript & aman dari CSRF lintas situs ---
@@ -44,7 +45,11 @@ function db(): PDO
 {
     static $pdo = null;
     if ($pdo === null) {
-        $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+        if (DB_DRIVER === 'pgsql') {
+            $dsn = 'pgsql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';sslmode=require';
+        } else {
+            $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+        }
         $pdo = new PDO($dsn, DB_USER, DB_PASS, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

@@ -1,23 +1,22 @@
-# Backend Login Amanah Store (PHP)
+# Backend Amanah Store (PHP + Supabase PostgreSQL)
 
-PHP polos + PDO, tanpa framework. Cukup PHP 8+ dan MySQL.
+Backend sistem kasir Amanah Store menggunakan PHP Native + PDO yang terhubung langsung ke cloud database **Supabase (PostgreSQL)**.
 
-## Isi
-| File | Fungsi |
+## Isi Berkas
+| File / Modul | Fungsi |
 |---|---|
-| config.php | Setelan database, sesi, koneksi, token CSRF |
-| auth.php | require_login() dan require_role() untuk melindungi halaman |
-| login.php | Form dan proses login |
-| logout.php | Keluar (POST + CSRF) |
-| dashboard.php | Placeholder, hanya bisa dibuka setelah login |
-| tambah_kasir.php | Tambah kasir, khusus owner |
-| seed_owner.php | Membuat owner pertama (CLI, sekali pakai) |
+| `config.php` | Setelan koneksi Supabase via PDO pgsql, manajemen sesi, dan proteksi CSRF |
+| `auth.php` | Helper autentikasi `require_login()` dan `require_role()` |
+| `login.php` | Halaman autentikasi akun Owner & Kasir |
+| `logout.php` | Proses keluar dari sistem kasir (POST + CSRF) |
+| `tambah_kasir.php` | Pendaftaran akun kasir baru (khusus Owner) |
+| `hapus_barang.php` | Handler penghapusan barang (POST + CSRF) |
 
-## Cara menjalankan
-1. Pasang XAMPP atau Laragon, aktifkan Apache dan MySQL.
-2. Pastikan database `amanah_store` sudah ada (impor database.sql dan data_barang.sql).
-3. Salin folder ini ke `htdocs` (XAMPP) atau `www` (Laragon).
-4. Buka `config.php`, sesuaikan DB_USER dan DB_PASS.
-5. Di terminal, dari folder ini: `php seed_owner.php` lalu isi nama, email, sandi.
-6. Buka `http://localhost/amanah-backend/login.php` dan masuk.
-7. Hapus `seed_owner.php` setelah dipakai.
+## Cara Menjalankan
+1. Pastikan ekstensi `pdo_pgsql` aktif di `php.ini`.
+2. Salin `.env.example` menjadi `.env` lalu masukkan kredensial Supabase Anda.
+3. Jalankan web server lokal:
+   ```bash
+   php -S localhost:8000
+   ```
+4. Buka `http://localhost:8000/login.php` pada browser atau Postman.
