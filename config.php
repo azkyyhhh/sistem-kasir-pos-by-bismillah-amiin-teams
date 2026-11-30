@@ -79,3 +79,27 @@ function csrf_check(): bool
     $kirim = $_POST['csrf'] ?? '';
     return is_string($kirim) && hash_equals($_SESSION['csrf'] ?? '', $kirim);
 }
+
+// Parse angka aman (harga/stok) ke float terbatas.
+// Mendukung desimal titik & koma; tidak membuang digit desimal.
+function parse_money(string $v): float
+{
+    $v = trim($v);
+    if ($v === '') return 0.0;
+    $v = str_replace([' ', "\xC2\xA0"], '', $v); // buang spasi & non-breaking space
+    $hasDot = strpos($v, '.') !== false;
+    $hasComma = strpos($v, ',') !== false;
+    if ($hasDot && $hasComma) {
+        // pemisah terakhir menandakan desimal
+        if (strrpos($v, ',') > strrpos($v, '.')) {
+            $v = str_replace('.', '', $v);   // '.' sebagai ribuan
+            $v = str_replace(',', '.', $v);  // ',' sebagai desimal
+        } else {
+            $v = str_replace(',', '', $v);   // ',' sebagai ribuan
+        }
+    } elseif ($hasComma) {
+        $v = str_replace(',', '.', $v);      // ',' sebagai desimal
+    }
+    $n = (float)$v;
+    return is_finite($n) ? $n : 0.0;
+}
