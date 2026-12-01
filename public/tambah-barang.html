@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Amanah Store - Tambah Barang</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/tambah-barang.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="main-header">
+      <div class="header-left">
+        <a href="data-barang.html" class="header-back-btn" aria-label="Kembali">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
+        <div class="header-title-group">
+          <h1>Tambah Barang Baru</h1>
+          <p>Lengkapi data produk untuk kasir</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="btn-primary" style="padding: 7px 16px; font-size: 12px; border-radius: 10px;" onclick="alert('Barang Berhasil Disimpan!'); window.location.href='data-barang.html';">
+          Simpan
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Body -->
+    <main class="content-body">
+      
+      <!-- 1. Info Banner -->
+      <section class="info-notification-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0;">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>Lengkapi data produk untuk kasir dan kontrol stok</span>
+      </section>
+
+      <!-- 2. Card 1: Informasi Dasar Produk -->
+      <section class="card">
+        <div class="card-title-with-icon" style="margin-bottom: 12px;">
+          <div class="header-icon-box" style="width: 28px; height: 28px; border-radius: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <span>Informasi Dasar Produk</span>
+        </div>
+
+        <!-- Foto Produk -->
+        <div style="margin-bottom: 14px;">
+          <span style="display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px;">FOTO PRODUK</span>
+          <div class="photo-upload-row">
+            <div class="upload-dashed-box" onclick="alert('Pilih foto dari galeri atau kamera');">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span class="upload-dashed-text">Ambil Foto /<br>Unggah</span>
+            </div>
+            <div>
+              <div style="font-size: 13px; font-weight: 800; color: var(--text-main); margin-bottom: 2px;">Pratinjau Foto Kasir</div>
+              <div style="font-size: 11px; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px;">
+                Gunakan foto terang dan jelas agar kasir cepat mengenali barang di rak kelontong.
+              </div>
+              <span class="pill-badge yellow" style="font-size: 9.5px; padding: 2px 7px;">Rekomendasi 1:1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nama Barang -->
+        <div style="margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+            <label class="form-label" style="font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 0;">NAMA BARANG <span style="color: var(--accent-red);">*</span></label>
+            <span style="font-size: 10px; color: var(--text-muted);">Wajib diisi</span>
+          </div>
+          <input type="text" class="search-input" placeholder="Contoh: Beras Rojo Lele 5kg" style="padding-left: 14px;" required>
+        </div>
+
+        <!-- Kategori Barang -->
+        <div style="margin-bottom: 14px;">
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">KATEGORI BARANG</label>
+          <div style="position: relative;">
+            <select class="search-input" style="padding-left: 14px; padding-right: 36px; appearance: none; font-weight: 600; cursor: pointer;">
+              <option value="Sembako" selected>Sembako</option>
+              <option value="Makanan & Mi">Makanan &amp; Mi</option>
+              <option value="Minuman">Minuman</option>
+              <option value="Gas & Galon">Gas &amp; Galon</option>
+              <option value="Bumbu Dapur">Bumbu Dapur</option>
+            </select>
+            <svg style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Merek / Brand -->
+        <div style="margin-bottom: 14px;">
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">MEREK / BRAND</label>
+          <input type="text" class="search-input" placeholder="Contoh: Sania, Indofood, Wings" style="padding-left: 14px;">
+        </div>
+
+        <!-- Satuan Barang -->
+        <div>
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">SATUAN BARANG</label>
+          <div class="satuan-grid">
+            <button type="button" class="satuan-option-btn active">Pcs / Bungkus</button>
+            <button type="button" class="satuan-option-btn">Kg</button>
+            <button type="button" class="satuan-option-btn">Botol / Pouch</button>
+            <button type="button" class="satuan-option-btn">Dus / Karton</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Card 2: Harga & Perhitungan Margin -->
+      <section class="card">
+        <div class="card-title-with-icon" style="margin-bottom: 12px;">
+          <div class="header-icon-box" style="width: 28px; height: 28px; border-radius: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="20" height="12" x="2" y="6" rx="2"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <span>Harga &amp; Perhitungan Margin</span>
+        </div>
+
+        <!-- Harga Modal -->
+        <div style="margin-bottom: 14px;">
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">HARGA MODAL / BELI (RP)</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 14px; font-weight: 800; font-size: 13.5px; color: var(--text-muted);">Rp</span>
+            <input type="text" id="inputHargaModal" class="search-input" value="15000" style="padding-left: 42px; font-weight: 800; font-size: 14px;">
+          </div>
+        </div>
+
+        <!-- Harga Jual Kasir -->
+        <div style="margin-bottom: 6px;">
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">HARGA JUAL KASIR (RP)</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 14px; font-weight: 800; font-size: 13.5px; color: var(--text-muted);">Rp</span>
+            <input type="text" id="inputHargaJual" class="search-input" value="18000" style="padding-left: 42px; font-weight: 800; font-size: 14px;">
+          </div>
+        </div>
+
+        <!-- Estimasi Keuntungan Box -->
+        <div class="margin-result-box">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="margin-icon-circle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size: 11px; color: var(--text-body); font-weight: 600;">Estimasi Keuntungan:</div>
+              <div style="font-size: 11.5px; font-weight: 800; color: var(--primary-dark);">
+                <span id="marginPercentText">20.0% Margin</span> &bull; <span style="font-weight: 600;">Sehat untuk kelontong</span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size: 15px; font-weight: 800; color: var(--primary-dark);" id="marginProfitNominal">
+            +Rp 3.000
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Card 3: Pengaturan Stok & Notifikasi -->
+      <section class="card">
+        <div class="card-title-with-icon" style="margin-bottom: 12px;">
+          <div class="header-icon-box" style="width: 28px; height: 28px; border-radius: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            </svg>
+          </div>
+          <span>Pengaturan Stok &amp; Notifikasi</span>
+        </div>
+
+        <!-- Stok Awal & Stok Minimum (2 col) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">JUMLAH STOK AWAL</label>
+            <input type="number" class="search-input" value="50" style="padding-left: 14px; font-weight: 800; font-size: 14px;">
+          </div>
+          <div>
+            <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">STOK MINIMUM</label>
+            <input type="number" class="search-input" value="10" style="padding-left: 14px; font-weight: 800; font-size: 14px;">
+          </div>
+        </div>
+
+        <!-- Alert Notification Note -->
+        <div style="background-color: #f7f6d8; border: 1px solid #ebecd0; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: #555b00; font-weight: 600; margin-bottom: 14px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0;">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span>Sistem akan memberi alert jika stok tersisa sama atau kurang dari angka ini.</span>
+        </div>
+
+        <!-- Rak / Lokasi Penyimpanan -->
+        <div>
+          <label class="form-label" style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">RAK / LOKASI PENYIMPANAN (OPSIONAL)</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <svg style="position: absolute; left: 14px; color: var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M3 9h18M3 15h18M9 3v18"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="Contoh: Rak A-2 / Etalase Depan" style="padding-left: 38px;">
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Sticky Bottom Action Bar -->
+      <section class="sticky-bottom-action-bar">
+        <a href="data-barang.html" class="btn-batal">Batal</a>
+        <button type="button" class="btn-primary" onclick="alert('Produk Baru Berhasil Disimpan!'); window.location.href='data-barang.html';">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>Simpan Produk</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="kasir.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span>Kasir</span>
+      </a>
+      <a href="data-barang.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        <span>Stok</span>
+      </a>
+      <a href="kasbon.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+        </svg>
+        <span>Kasbon</span>
+      </a>
+      <a href="#lainnya" class="nav-item" id="btnNavLainnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="1"/>
+          <circle cx="19" cy="12" r="1"/>
+          <circle cx="5" cy="12" r="1"/>
+        </svg>
+        <span>Lainnya</span>
+      </a>
+    </nav>
+
+    <!-- Modal Drawer Menu "Lainnya" -->
+    <div class="modal-overlay" id="modalLainnya">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Menu Lainnya</div>
+        <a href="laporan.html" class="modal-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Laporan Penjualan &amp; Omset</span>
+        </a>
+        <a href="pengaturan.html" class="modal-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan Toko &amp; Profil</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../script/global.js"></script>
+  <script src="../script/tambah-barang.js"></script>
+</body>
+</html>

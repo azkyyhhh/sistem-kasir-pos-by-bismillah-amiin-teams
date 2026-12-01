@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Amanah Store - Kasir (POS)</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/kasir.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="main-header">
+      <div class="header-left">
+        <div class="header-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+            <path d="M2 7h20"/>
+          </svg>
+        </div>
+        <div class="header-title-group">
+          <h1>Kasir / Transaksi Baru</h1>
+          <p><span style="color: var(--primary);">&bull;</span> Kasir Siap Melayani</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pos-cart-btn" aria-label="Keranjang">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="pos-cart-badge">3</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Body -->
+    <main class="content-body">
+      
+      <!-- 1. Search Bar -->
+      <section class="search-bar-wrapper">
+        <svg class="search-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" placeholder="Cari nama barang atau scan barcode...">
+      </section>
+
+      <!-- 2. Categories Horizontal Scroll -->
+      <section class="filter-pills-scroll">
+        <button class="filter-pill active">Semua</button>
+        <button class="filter-pill">Sembako</button>
+        <button class="filter-pill">Makanan &amp; Mi</button>
+        <button class="filter-pill">Minuman</button>
+      </section>
+
+      <!-- 3. Product Items List -->
+      <section class="pos-product-list">
+        
+        <!-- 1. Beras 5kg -->
+        <div class="pos-product-item filterable-item">
+          <div class="pos-item-left">
+            <img src="assets/images/products/pos-beras.jpg" alt="Beras 5kg" class="pos-thumb-img">
+            <div>
+              <div class="pos-item-title">Beras 5kg</div>
+              <div class="pos-price-row">
+                <span class="pos-item-price">Rp 75.000</span>
+                <span class="pill-badge green" style="padding: 1px 6px; font-size: 9.5px;">Stok 24</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-add-item">+ Tambah</button>
+        </div>
+
+        <!-- 2. Minyak Goreng 1L -->
+        <div class="pos-product-item filterable-item">
+          <div class="pos-item-left">
+            <img src="assets/images/products/pos-minyak.jpg" alt="Minyak Goreng 1L" class="pos-thumb-img">
+            <div>
+              <div class="pos-item-title">Minyak Goreng 1L</div>
+              <div class="pos-price-row">
+                <span class="pos-item-price">Rp 18.000</span>
+                <span class="pill-badge yellow" style="padding: 1px 6px; font-size: 9.5px;">Stok: 3 - Menipis</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-add-item">+ Tambah</button>
+        </div>
+
+        <!-- 3. Indomie Goreng (In Cart / Highlighted) -->
+        <div class="pos-product-item in-cart filterable-item">
+          <div class="pos-item-left">
+            <img src="assets/images/products/pos-indomie.jpg" alt="Indomie Goreng" class="pos-thumb-img">
+            <div>
+              <div class="pos-item-title">
+                <span class="cart-dot">&bull;</span>
+                <span>Indomie Goreng</span>
+              </div>
+              <div class="pos-price-row">
+                <span class="pos-item-price">Rp 3.500</span>
+                <span class="pos-item-subtotal counter-subtotal">(Total: Rp 17.500)</span>
+              </div>
+            </div>
+          </div>
+          <div class="pos-counter-wrapper" data-price="3500">
+            <button type="button" class="btn-counter-minus" aria-label="Kurangi">&minus;</button>
+            <span class="counter-value">5</span>
+            <button type="button" class="btn-counter-plus" aria-label="Tambah">&plus;</button>
+          </div>
+        </div>
+
+        <!-- 4. Gula Pasir 1kg (In Cart / Highlighted) -->
+        <div class="pos-product-item in-cart filterable-item">
+          <div class="pos-item-left">
+            <img src="assets/images/products/pos-gula.jpg" alt="Gula Pasir 1kg" class="pos-thumb-img">
+            <div>
+              <div class="pos-item-title">
+                <span class="cart-dot">&bull;</span>
+                <span>Gula Pasir 1kg</span>
+              </div>
+              <div class="pos-price-row">
+                <span class="pos-item-price">Rp 17.000</span>
+                <span class="pos-item-subtotal counter-subtotal">(Total: Rp 34.000)</span>
+              </div>
+            </div>
+          </div>
+          <div class="pos-counter-wrapper" data-price="17000">
+            <button type="button" class="btn-counter-minus" aria-label="Kurangi">&minus;</button>
+            <span class="counter-value">2</span>
+            <button type="button" class="btn-counter-plus" aria-label="Tambah">&plus;</button>
+          </div>
+        </div>
+
+        <!-- 5. Aqua 600ml -->
+        <div class="pos-product-item filterable-item">
+          <div class="pos-item-left">
+            <img src="assets/images/products/pos-aqua.jpg" alt="Aqua 600ml" class="pos-thumb-img">
+            <div>
+              <div class="pos-item-title">Aqua 600ml</div>
+              <div class="pos-price-row">
+                <span class="pos-item-price">Rp 4.000</span>
+                <span class="pill-badge green" style="padding: 1px 6px; font-size: 9.5px;">Stok 48</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-add-item">+ Tambah</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 4. Checkout Drawer (Sticky above bottom nav) -->
+    <div class="checkout-drawer">
+      <div class="checkout-drag-bar"></div>
+
+      <!-- Summary Row -->
+      <div class="checkout-summary-row">
+        <div>
+          <div class="checkout-summary-title">RINCIAN PESANAN</div>
+          <div class="checkout-summary-sub">Total 3 Jenis (8 item)</div>
+        </div>
+        <div>
+          <div class="checkout-summary-title" style="text-align: right;">TOTAL TAGIHAN</div>
+          <div class="checkout-total-val" id="posTotalTagihan">Rp 73.500</div>
+        </div>
+      </div>
+
+      <!-- Metode Pembayaran -->
+      <div>
+        <div class="checkout-summary-title" style="margin-bottom: 6px;">METODE PEMBAYARAN</div>
+        <div class="payment-methods-grid">
+          <button type="button" class="payment-method-btn active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="20" height="12" x="2" y="6" rx="2"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+            <span>Tunai</span>
+          </button>
+          <button type="button" class="payment-method-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="6" height="6" x="3" y="3" rx="1"/>
+              <rect width="6" height="6" x="15" y="3" rx="1"/>
+              <rect width="6" height="6" x="3" y="15" rx="1"/>
+              <path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/>
+            </svg>
+            <span>QRIS</span>
+          </button>
+          <button type="button" class="payment-method-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+            </svg>
+            <span>Kasbon</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Uang Diterima & Kembalian -->
+      <div class="cash-calc-grid">
+        <div>
+          <div class="cash-calc-col-label">UANG DITERIMA</div>
+          <div class="cash-input-box">
+            <input type="text" id="posNominalDiterima" value="Rp 100.000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="cash-calc-col-label" style="text-align: right;">KEMBALIAN</div>
+          <div class="cash-return-box" id="posKembalian">Rp 26.500</div>
+        </div>
+      </div>
+
+      <!-- Quick Money Pills -->
+      <div class="quick-money-row">
+        <button type="button" class="quick-money-pill" data-val="73500">Uang Pas (Rp 73.500)</button>
+        <button type="button" class="quick-money-pill" data-val="80000">Rp 80.000</button>
+        <button type="button" class="quick-money-pill active" data-val="100000">Rp 100.000 &check;</button>
+      </div>
+
+      <!-- Tombol Proses Transaksi -->
+      <button type="button" class="btn-proses-transaksi" id="btnProsesTransaksi">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="16 12 12 8 8 12"/>
+            <line x1="12" y1="16" x2="12" y2="8"/>
+          </svg>
+          <span>Proses Transaksi</span>
+        </div>
+        <span id="posBtnTotal">Rp 73.500</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="kasir.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span>Kasir</span>
+      </a>
+      <a href="data-barang.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        <span>Stok</span>
+      </a>
+      <a href="kasbon.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+        </svg>
+        <span>Kasbon</span>
+      </a>
+      <a href="#lainnya" class="nav-item" id="btnNavLainnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="1"/>
+          <circle cx="19" cy="12" r="1"/>
+          <circle cx="5" cy="12" r="1"/>
+        </svg>
+        <span>Lainnya</span>
+      </a>
+    </nav>
+
+    <!-- Modal Drawer Menu "Lainnya" -->
+    <div class="modal-overlay" id="modalLainnya">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Menu Lainnya</div>
+        <a href="laporan.html" class="modal-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Laporan Penjualan &amp; Omset</span>
+        </a>
+        <a href="pengaturan.html" class="modal-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan Toko &amp; Profil</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../script/global.js"></script>
+  <script src="../script/kasir.js"></script>
+</body>
+</html>

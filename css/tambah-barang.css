@@ -1,0 +1,125 @@
+/* ==========================================================================
+   AMANAH STORE - TAMBAH-BARANG PAGE STYLES
+   100% Pixel & Visual Match with Design Mockup
+   ========================================================================== */
+
+/* Tambah Barang Specific Styles */
+    .info-notification-banner {
+      background-color: #f7f6d8;
+      border: 1px solid #ebecd0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #555b00;
+    }
+
+    /* Foto Produk Upload Box */
+    .photo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .upload-dashed-box {
+      width: 90px;
+      height: 90px;
+      border: 1.5px dashed #bcc490;
+      border-radius: 16px;
+      background-color: #fcfce8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .upload-dashed-box:hover {
+      background-color: #f6f7dc;
+      border-color: var(--primary);
+    }
+    .upload-dashed-text {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      line-height: 1.2;
+    }
+
+    /* Satuan Buttons Grid */
+    .satuan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .satuan-option-btn {
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-input);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .satuan-option-btn.active {
+      background-color: var(--primary-light);
+      border-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Margin Result Card */
+    .margin-result-box {
+      background-color: #eaf199;
+      border: 1px solid #d9e382;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .margin-icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #d8e370;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    /* Sticky Bottom Actions */
+    .sticky-bottom-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-batal {
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-input);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-batal:hover {
+      background-color: var(--bg-card-subtle);
+    }

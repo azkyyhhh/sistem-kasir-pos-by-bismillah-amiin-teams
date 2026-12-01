@@ -1,0 +1,222 @@
+/* ==========================================================================
+   AMANAH STORE - DATA-BARANG PAGE STYLES
+   100% Pixel & Visual Match with Design Mockup
+   ========================================================================== */
+
+/* Data Barang Specific Styles */
+    .top-stat-triplet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-mini-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .stat-mini-head.menipis { color: #854d0e; }
+    .stat-mini-head.habis { color: var(--accent-red); }
+    .stat-mini-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .stat-mini-val.red { color: var(--accent-red); }
+    .stat-mini-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Catalog Header */
+    .catalog-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+    .catalog-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-body);
+    }
+    .sort-dropdown {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 2-Column Product Grid */
+    .product-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .product-img-box {
+      width: 100%;
+      height: 105px;
+      background-color: #f6f7eb;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-badge-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .product-badge-overlay.green {
+      background-color: #d8e562;
+      color: #3f4400;
+    }
+    .product-badge-overlay.yellow {
+      background-color: #fef08a;
+      color: #854d0e;
+    }
+    .product-badge-overlay.red {
+      background-color: #fee2e2;
+      color: var(--accent-red);
+    }
+    .product-card-menu-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      cursor: pointer;
+      z-index: 2;
+    }
+    .product-card-body {
+      padding: 10px 10px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .product-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .product-sku {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .product-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .product-price.red {
+      color: var(--accent-red);
+    }
+    .product-margin {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .product-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .product-footer-row .btn-inline-restok {
+      color: var(--accent-red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .product-footer-row svg {
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .counter-display-text {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 60px; /* space for FAB */
+    }
+
+/* Small Mobile Device Optimization (<= 360px) */
+@media (max-width: 360px) {
+  .top-stat-triplet {
+    gap: 6px;
+  }
+  .stat-mini-card {
+    padding: 8px 6px;
+  }
+  .stat-mini-val {
+    font-size: 15px;
+  }
+  .product-grid-2col {
+    gap: 8px;
+  }
+  .product-card {
+    padding: 10px;
+  }
+}
