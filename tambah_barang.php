@@ -288,6 +288,9 @@ $satuanOptions = SATUAN_OPTIONS;
               <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
             <?php endforeach; ?>
           </select>
+          <?php if (empty($satuanOptions)): ?>
+            <small style="color:#a40000">Belum ada satuan di database.</small>
+          <?php endif; ?>
         </div>
       </div>
 
