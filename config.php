@@ -80,6 +80,9 @@ function csrf_check(): bool
     return is_string($kirim) && hash_equals($_SESSION['csrf'] ?? '', $kirim);
 }
 
+// Satuan barang (menyamai enum satuan_barang di database).
+const SATUAN_OPTIONS = ['pcs', 'kg', 'botol', 'dus'];
+
 // Parse angka aman (harga/stok) ke float terbatas.
 // Mendukung desimal titik & koma; tidak membuang digit desimal.
 function parse_money(string $v): float

@@ -7,7 +7,7 @@ $error = '';
 
 $kode_barang = 'BRG-' . strtoupper(substr(uniqid(), -5));
 $nama_barang = '';
-$kategori    = 'Sembako';
+$kategori_id = '';
 $satuan      = 'pcs';
 $harga_beli  = '';
 $harga_jual  = '';
@@ -16,15 +16,16 @@ $stok        = '0';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kode_barang = trim($_POST['kode_barang'] ?? '');
     $nama_barang = trim($_POST['nama_barang'] ?? '');
-    $kategori    = trim($_POST['kategori'] ?? 'Umum');
+    $kategori_id = (int)($_POST['kategori_id'] ?? 0);
     $satuan      = trim($_POST['satuan'] ?? 'pcs');
+    if ($satuan === '') { $satuan = 'pcs'; }
     $harga_beli  = trim($_POST['harga_beli'] ?? '0');
     $harga_jual  = trim($_POST['harga_jual'] ?? '0');
     $stok        = trim($_POST['stok'] ?? '0');
 
-    // Sanitasi format angka jika ada pemisah ribuan
-    $harga_beli_clean = (float)str_replace(['.', ','], ['', '.'], $harga_beli);
-    $harga_jual_clean = (float)str_replace(['.', ','], ['', '.'], $harga_jual);
+    // Parsing angka aman (tidak membuang digit desimal)
+    $harga_beli_clean = parse_money($harga_beli);
+    $harga_jual_clean = parse_money($harga_jual);
     $stok_clean       = (int)$stok;
 
     if (!csrf_check()) {
@@ -33,33 +34,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Kode barang dan nama barang wajib diisi.';
     } elseif ($harga_beli_clean < 0 || $harga_jual_clean < 0 || $stok_clean < 0) {
         $error = 'Harga dan stok tidak boleh bernilai negatif.';
+    } elseif (!in_array($satuan, SATUAN_OPTIONS, true)) {
+        $error = 'Satuan tidak valid. Pilih satuan yang tersedia.';
+    } elseif ($kategori_id <= 0) {
+        $error = 'Kategori wajib dipilih.';
     } else {
         try {
-            $stmt = db()->prepare(
-                'INSERT INTO barang (kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan) 
-                 VALUES (?, ?, ?, ?, ?, ?, ?)'
-            );
-            $stmt->execute([
-                $kode_barang, 
-                $nama_barang, 
-                $kategori, 
-                $harga_beli_clean, 
-                $harga_jual_clean, 
-                $stok_clean, 
-                $satuan
-            ]);
+            // kategori_id wajib merujuk baris di tabel kategori (FK barang_kategori_id_fkey)
+            $katStmt = db()->prepare('SELECT id, nama FROM kategori WHERE id = ? LIMIT 1');
+            $katStmt->execute([$kategori_id]);
+            $kategoriRow = $katStmt->fetch();
 
-            header('Location: barang.php?pesan=berhasil_tambah');
-            exit;
+            if (!$kategoriRow) {
+                $error = 'Kategori tidak valid. Pilih kategori yang tersedia.';
+            } else {
+                $stmt = db()->prepare(
+                    'INSERT INTO barang (kategori_id, kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                );
+                $stmt->execute([
+                    $kategori_id,
+                    $kode_barang,
+                    $nama_barang,
+                    $kategoriRow['nama'],
+                    $harga_beli_clean,
+                    $harga_jual_clean,
+                    $stok_clean,
+                    $satuan
+                ]);
+
+                header('Location: barang.php?pesan=berhasil_tambah');
+                exit;
+            }
         } catch (PDOException $ex) {
-            if ($ex->getCode() === '23000') {
+            $code = (string)$ex->getCode();
+            if ($code === '23505' || $code === '23000') {
                 $error = 'Kode barang "' . e($kode_barang) . '" sudah ada. Gunakan kode lain.';
+            } elseif ($code === '23502') {
+                $error = 'Gagal menyimpan barang: ada kolom wajib yang kosong (' . $ex->getMessage() . ')';
+            } elseif ($code === '22P02') {
+                $error = 'Gagal menyimpan barang: nilai tidak valid (' . $ex->getMessage() . ')';
             } else {
                 $error = 'Gagal menyimpan barang: ' . $ex->getMessage();
             }
         }
     }
 }
+
+// Daftar kategori untuk dropdown (tabel kategori: id, nama)
+try {
+    $kategoriOptions = db()->query('SELECT id, nama FROM kategori ORDER BY nama ASC')->fetchAll();
+} catch (PDOException $e) {
+    $kategoriOptions = [];
+}
+
+// Daftar satuan untuk dropdown (menyamai enum satuan_barang di database)
+$satuanOptions = SATUAN_OPTIONS;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -240,43 +270,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="form-row">
         <div class="form-group">
           <label>Kategori</label>
-          <input list="list-kategori" name="kategori" value="<?= e($kategori) ?>" placeholder="Pilih / ketik kategori">
-          <datalist id="list-kategori">
-            <option value="Sembako">
-            <option value="Makanan">
-            <option value="Minuman">
-            <option value="Bumbu Dapur">
-            <option value="Perlengkapan">
-            <option value="Kebutuhan Mandi">
-            <option value="Obat-obatan">
-            <option value="Rokok">
-            <option value="Lainnya">
-          </datalist>
+          <select name="kategori_id" required>
+            <option value="">-- Pilih kategori --</option>
+            <?php foreach ($kategoriOptions as $kat): ?>
+              <option value="<?= (int)$kat['id'] ?>" <?= (string)$kategori_id === (string)$kat['id'] ? 'selected' : '' ?>><?= e($kat['nama']) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <?php if (empty($kategoriOptions)): ?>
+            <small style="color:#a40000">Belum ada kategori di database.</small>
+          <?php endif; ?>
         </div>
         <div class="form-group">
           <label>Satuan</label>
-          <input list="list-satuan" name="satuan" value="<?= e($satuan) ?>" placeholder="Pcs, kg, bks...">
-          <datalist id="list-satuan">
-            <option value="pcs">
-            <option value="bks">
-            <option value="kg">
-            <option value="sak">
-            <option value="botol">
-            <option value="renceng">
-            <option value="dus">
-            <option value="pouch">
-          </datalist>
+          <select name="satuan" required>
+            <option value="">-- Pilih satuan --</option>
+            <?php foreach ($satuanOptions as $satuanOpt): ?>
+              <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
+            <?php endforeach; ?>
+          </select>
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label>Harga Beli / Modal (Rp)</label>
-          <input type="number" step="100" min="0" name="harga_beli" value="<?= e($harga_beli) ?>" required placeholder="0">
+          <input type="number" step="any" min="0" name="harga_beli" value="<?= e($harga_beli) ?>" required placeholder="0">
         </div>
         <div class="form-group">
           <label>Harga Jual (Rp)</label>
-          <input type="number" step="100" min="0" name="harga_jual" value="<?= e($harga_jual) ?>" required placeholder="0">
+          <input type="number" step="any" min="0" name="harga_jual" value="<?= e($harga_jual) ?>" required placeholder="0">
         </div>
       </div>
 
