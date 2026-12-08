@@ -20,218 +20,129 @@ try {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Kasir - Amanah Store</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --primary: #5d6300;
-      --primary-dark: #464a00;
-      --primary-light: #eff2af;
-      --bg-base: #fcfae4;
-      --bg-mid: #faf8de;
-      --text-main: #1c1c0f;
-      --text-muted: #6b6b55;
-      --border: #e2e4cb;
-      --card-bg: #ffffff;
-      --danger: #d9383a;
-      --danger-bg: #fde8e8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(180deg, #f2f4ba 0%, var(--bg-mid) 140px, var(--bg-base) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 30px 16px;
-    }
-    .wrapper {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card-bg);
-      border-radius: 22px;
-      padding: 30px 24px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      border: 1px solid #ebeedd;
-      margin-bottom: 20px;
-    }
-    .profile-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #eef1df;
-    }
-    .profile-info h2 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-    .role-badge {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-    .quick-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .stat-box {
-      background: #fafaf0;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-    .stat-box .title {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .stat-box .num {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-top: 4px;
-    }
-    .menu-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .menu-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: #fafbf5;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text-main);
-      transition: all 0.15s ease;
-    }
-    .menu-item:hover {
-      background: var(--primary-light);
-      border-color: #d1d882;
-      transform: translateY(-2px);
-    }
-    .menu-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-    .menu-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .logout-form {
-      margin-top: 24px;
-      border-top: 1px solid #eef1df;
-      padding-top: 20px;
-      text-align: right;
-    }
-    .btn-logout {
-      padding: 10px 20px;
-      border-radius: 10px;
-      border: 1px solid #f8b4b4;
-      background: var(--danger-bg);
-      color: var(--danger);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .btn-logout:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    /* Media Queries Responsif */
-    @media (max-width: 480px) {
-      body { padding: 18px 12px; }
-      .card { padding: 20px 16px; }
-      .quick-stats { grid-template-columns: 1fr; }
-      .profile-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .btn-logout { width: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/prototype-admin.css">
 </head>
 <body>
 
-<div class="wrapper">
-  <div class="card">
-    <div class="profile-header">
-      <div class="profile-info">
-        <h2>Halo, <?= e($u['nama']) ?>! 👋</h2>
-        <span class="role-badge">Peran: <?= e($u['role']) ?></span>
-      </div>
-      <div>
-        <span style="font-size: 12px; font-weight: 600; color: #10b981;">● Online</span>
-      </div>
+<div class="app-container prototype-admin">
+  <!-- Top Header -->
+  <header class="main-header">
+    <div class="header-left">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);" aria-hidden="true">
+        <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+        <path d="M15 22v-4a2 2 0 0 1-2-2h-2a2 2 0 0 1-2 2v4"/>
+        <path d="M2 7h20"/>
+        <path d="M22 7v3a2 2 0 0 1-2 2 2.4 2.4 0 0 1-1.5-.6 2.4 2.4 0 0 1-3 0 2.4 2.4 0 0 1-3 0 2.4 2.4 0 0 1-3 0 2.4 2.4 0 0 1-3 0 2 2 0 0 1-2-2V7"/>
+      </svg>
+      <span class="header-brand-title">Amanah Store</span>
     </div>
+    <div class="header-right">
+      <span class="pill-badge open"><span class="dot"></span><span>Online</span></span>
+    </div>
+  </header>
+
+  <main class="content-body">
+    <!-- Welcome Card -->
+    <section class="welcome-card">
+      <div>
+        <div class="welcome-date">MENU OPERASIONAL TOKO</div>
+        <h1 class="welcome-name">Halo, <?= e($u['nama']) ?>! 👋</h1>
+      </div>
+      <div class="pill-badge yellow"><?= e($u['role']) ?></div>
+    </section>
 
     <!-- Statistik Ringkas -->
-    <div class="quick-stats">
-      <div class="stat-box">
-        <div class="title">Total Data Barang</div>
-        <div class="num"><?= number_format($totalBarang, 0, ',', '.') ?> <span style="font-size:13px; font-weight:500;">Item</span></div>
-      </div>
-      <div class="stat-box">
-        <div class="title">Stok Kritis (&le; 5)</div>
-        <div class="num" style="color: <?= $stokMenipis > 0 ? 'var(--danger)' : 'var(--primary-dark)' ?>;">
-          <?= number_format($stokMenipis, 0, ',', '.') ?> <span style="font-size:13px; font-weight:500;">Item</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Menu Navigasi Utama -->
-    <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--text-muted); font-weight: 700;">MENU OPERASIONAL TOKO</h3>
-    <div class="menu-grid">
-      <a href="barang.php" class="menu-item">
+    <section class="dashboard-stats-grid" aria-label="Statistik ringkas">
+      <div class="stat-card">
         <div>
-          <div class="menu-title">📦 Kelola Data Barang (CRUD)</div>
-          <div class="menu-desc">Lihat katalog, ubah harga jual/modal, perbarui stok, dan hapus barang.</div>
+          <div class="stat-card-title">Total Barang</div>
+          <div class="stat-card-val"><?= number_format($totalBarang, 0, ',', '.') ?> <small>Produk</small></div>
         </div>
-        <span style="font-size: 18px; color: var(--primary);">&rarr;</span>
-      </a>
+        <div class="stat-card-footer">
+          <span>Jenis barang terdaftar</span>
+        </div>
+      </div>
 
-      <?php if ($isOwner): ?>
-        <a href="tambah_barang.php" class="menu-item">
-          <div>
-            <div class="menu-title">➕ Tambah Barang Baru</div>
-            <div class="menu-desc">Daftarkan produk atau barcode baru ke dalam sistem kasir.</div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-card-title">Stok Kritis</div>
+          <div class="stat-card-val <?= $stokMenipis > 0 ? 'text-danger-warning' : '' ?>">
+            <?= number_format($stokMenipis, 0, ',', '.') ?> <small>Item</small>
           </div>
-          <span style="font-size: 18px; color: var(--primary);">&rarr;</span>
+        </div>
+        <div class="stat-card-footer <?= $stokMenipis > 0 ? 'text-danger-warning' : '' ?>">
+          <span>Stok &le; 5 perlu dicek</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur CRUD Barang & Aksi Operasional -->
+    <section class="card">
+      <div class="card-header-row">
+        <h2 class="section-title-bold">Aksi Cepat</h2>
+        <span class="section-subtitle-muted">CRUD Barang</span>
+      </div>
+      <div class="quick-actions-grid prototype-admin-actions" style="margin-top: 8px;">
+        <a href="barang.php" class="quick-action-btn active-dark">
+          <div class="action-icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4a2 2 0 0 0-1 1.73v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <span class="action-btn-label"><?= $isOwner ? 'Kelola<br>Barang' : 'Lihat<br>Katalog' ?></span>
         </a>
 
-        <a href="backend/tambah_kasir.php" class="menu-item">
-          <div>
-            <div class="menu-title">👥 Kelola &amp; Tambah Kasir</div>
-            <div class="menu-desc">Daftarkan akun staf kasir baru untuk melayani transaksi.</div>
-          </div>
-          <span style="font-size: 18px; color: var(--primary);">&rarr;</span>
-        </a>
-      <?php endif; ?>
-    </div>
+        <?php if ($isOwner): ?>
+          <a href="tambah_barang.php" class="quick-action-btn">
+            <div class="action-icon-circle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+            <span class="action-btn-label">Tambah<br>Barang</span>
+          </a>
+
+          <a href="backend/tambah_kasir.php" class="quick-action-btn">
+            <div class="action-icon-circle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6M22 11h-6"/>
+              </svg>
+            </div>
+            <span class="action-btn-label">Kelola<br>Kasir</span>
+          </a>
+        <?php endif; ?>
+      </div>
+      <p class="muted-text" style="margin-top: 12px;">
+        Katalog menampilkan data barang; <?= $isOwner ? 'Owner dapat menambah, mengedit, dan menghapus barang.' : 'Kasir dapat melihat katalog dan stok.' ?>
+      </p>
+    </section>
 
     <!-- Tombol Logout -->
-    <form method="post" action="backend/logout.php" class="logout-form">
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-      <button type="submit" class="btn-logout">🚪 Keluar dari Sistem</button>
-    </form>
-  </div>
+    <section class="card logout-card">
+      <div>
+        <h2 class="section-title-bold">Keluar dari Sistem</h2>
+        <p class="muted-text">Akhiri sesi kasir dengan aman.</p>
+      </div>
+      <form method="post" action="backend/logout.php" class="logout-form">
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+        <button type="submit" class="btn-danger">🚪 Keluar</button>
+      </form>
+    </section>
+  </main>
 </div>
 
 </body>
