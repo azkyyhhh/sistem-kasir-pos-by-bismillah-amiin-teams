@@ -118,197 +118,111 @@ $satuanOptions = SATUAN_OPTIONS;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edit Data Barang - Amanah Store</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary: #5d6300;
-      --primary-dark: #464a00;
-      --primary-light: #eff2af;
-      --bg-base: #fcfae4;
-      --bg-mid: #faf8de;
-      --text-main: #1c1c0f;
-      --text-muted: #6b6b55;
-      --border: #d5d7c8;
-      --card-bg: #ffffff;
-      --danger: #a40000;
-      --danger-bg: #fde8e8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(180deg, #f2f4ba 0%, var(--bg-mid) 140px, var(--bg-base) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 30px 16px;
-    }
-    .form-wrapper {
-      max-width: 560px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      border: 1px solid #ebeedd;
-    }
-    .header-box {
-      margin-bottom: 22px;
-      border-bottom: 1px solid #ecefe0;
-      padding-bottom: 14px;
-    }
-    .header-box h2 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-    .header-box p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fafbf5;
-    }
-    input:focus, select:focus {
-      outline: 2px solid var(--primary);
-      background: #fff;
-    }
-    .btn-submit {
-      width: 100%;
-      padding: 13px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: background 0.15s ease;
-    }
-    .btn-submit:hover {
-      background: var(--primary-dark);
-    }
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 18px;
-      font-size: 14px;
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .back-link:hover {
-      text-decoration: underline;
-    }
-    .err-box {
-      background: var(--danger-bg);
-      color: var(--danger);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      border: 1px solid #f6bebe;
-    }
 
-    /* Media Queries Responsif */
-    @media (max-width: 480px) {
-      body { padding: 18px 12px; }
-      .form-wrapper { padding: 20px 14px; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/tambah-barang.css">
+  <link rel="stylesheet" href="css/prototype-admin.css">
 </head>
 <body>
 
-  <div class="form-wrapper">
-    <div class="header-box">
-      <h2>Edit Data Barang</h2>
-      <p>ID Barang: #<?= (int)$barang['id'] ?> &bull; Terakhir diubah: <?= e($barang['updated_at']) ?></p>
+<div class="app-container prototype-admin prototype-admin-form">
+  <!-- Top Header -->
+  <header class="main-header">
+    <div class="header-left">
+      <a href="barang.php" class="header-back-btn" aria-label="Kembali">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </a>
+      <div class="header-title-group">
+        <h1>Edit Data Barang</h1>
+        <p>ID Barang: #<?= (int)$barang['id'] ?> &bull; Terakhir diubah: <?= e($barang['updated_at']) ?></p>
+      </div>
     </div>
+  </header>
 
+  <main class="content-body">
     <?php if ($error): ?>
-      <div class="err-box"><?= e($error) ?></div>
+      <div class="alert alert-err" role="alert"><?= e($error) ?></div>
     <?php endif; ?>
 
-    <form method="post" action="edit_barang.php?id=<?= (int)$barang['id'] ?>">
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+    <section class="card">
+      <form method="post" action="edit_barang.php?id=<?= (int)$barang['id'] ?>" class="form-stack">
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
 
-      <div class="form-group">
-        <label>Kode Barang / Barcode</label>
-        <input type="text" name="kode_barang" value="<?= e($kode_barang) ?>" required>
-      </div>
-
-      <div class="form-group">
-        <label>Nama Barang / Produk</label>
-        <input type="text" name="nama_barang" value="<?= e($nama_barang) ?>" required>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>Kategori</label>
-          <select name="kategori_id" required>
-            <option value="">-- Pilih kategori --</option>
-            <?php foreach ($kategoriOptions as $kat): ?>
-              <option value="<?= (int)$kat['id'] ?>" <?= (string)$kategori_id === (string)$kat['id'] ? 'selected' : '' ?>><?= e($kat['nama']) ?></option>
-            <?php endforeach; ?>
-          </select>
+        <div class="card-title-with-icon">
+          <div class="header-icon-box" style="width: 28px; height: 28px; border-radius: 8px;" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+            </svg>
+          </div>
+          <span>Informasi Barang</span>
         </div>
-        <div class="form-group">
-          <label>Satuan</label>
-          <select name="satuan" required>
-            <?php foreach ($satuanOptions as $satuanOpt): ?>
-              <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
-            <?php endforeach; ?>
-          </select>
-        </div>
-      </div>
 
-      <div class="form-row">
         <div class="form-group">
-          <label>Harga Beli / Modal (Rp)</label>
-          <input type="number" step="any" min="0" name="harga_beli" value="<?= e((string)$harga_beli) ?>" required>
+          <label class="form-label" for="kode_barang">Kode Barang / Barcode</label>
+          <input type="text" id="kode_barang" name="kode_barang" value="<?= e($kode_barang) ?>" required>
         </div>
+
         <div class="form-group">
-          <label>Harga Jual (Rp)</label>
-          <input type="number" step="any" min="0" name="harga_jual" value="<?= e((string)$harga_jual) ?>" required>
+          <label class="form-label" for="nama_barang">Nama Barang / Produk</label>
+          <input type="text" id="nama_barang" name="nama_barang" value="<?= e($nama_barang) ?>" required>
         </div>
-      </div>
 
-      <div class="form-group">
-        <label>Stok Tersedia</label>
-        <input type="number" min="0" name="stok" value="<?= (int)$stok ?>" required>
-      </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="kategori_id">Kategori</label>
+            <select id="kategori_id" name="kategori_id" required>
+              <option value="">-- Pilih kategori --</option>
+              <?php foreach ($kategoriOptions as $kat): ?>
+                <option value="<?= (int)$kat['id'] ?>" <?= (string)$kategori_id === (string)$kat['id'] ? 'selected' : '' ?>><?= e($kat['nama']) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="satuan">Satuan</label>
+            <select id="satuan" name="satuan" required>
+              <?php foreach ($satuanOptions as $satuanOpt): ?>
+                <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
 
-      <button type="submit" class="btn-submit">💾 Simpan Perubahan</button>
-      <a href="barang.php" class="back-link">&larr; Batal &amp; Kembali ke Katalog</a>
-    </form>
-  </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="harga_beli">Harga Beli / Modal (Rp)</label>
+            <input type="number" step="any" min="0" id="harga_beli" name="harga_beli" value="<?= e((string)$harga_beli) ?>" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="harga_jual">Harga Jual (Rp)</label>
+            <input type="number" step="any" min="0" id="harga_jual" name="harga_jual" value="<?= e((string)$harga_jual) ?>" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stok">Stok Tersedia</label>
+          <input type="number" min="0" id="stok" name="stok" value="<?= (int)$stok ?>" required>
+        </div>
+
+        <div class="sticky-bottom-action-bar">
+          <a href="barang.php" class="btn-batal">Batal</a>
+          <button type="submit" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
 
 </body>
 </html>
