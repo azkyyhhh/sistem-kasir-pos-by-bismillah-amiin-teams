@@ -2,6 +2,8 @@
 require_once __DIR__ . '/backend/auth.php';
 require_once __DIR__ . '/backend/helpers.php';
 require_once __DIR__ . '/backend/layout.php';
+require_once __DIR__ . '/backend/barang_form.php';
+require_once __DIR__ . '/backend/barang_repository.php';
 require_role('owner');
 
 $id = (int)($_GET['id'] ?? 0);
@@ -35,120 +37,54 @@ $rak          = (string)($barang['rak'] ?? '');
 $foto_lama    = (string)($barang['foto'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $kode_barang  = trim($_POST['kode_barang'] ?? '');
-    $barcode      = trim($_POST['barcode'] ?? '');
-    $nama_barang  = trim($_POST['nama_barang'] ?? '');
-    $kategori_id  = (int)($_POST['kategori_id'] ?? 0);
-    $merek        = trim($_POST['merek'] ?? '');
-    $satuan       = trim($_POST['satuan'] ?? 'pcs');
-    if ($satuan === '') $satuan = 'pcs';
-    $harga_beli   = trim($_POST['harga_beli'] ?? '0');
-    $harga_jual   = trim($_POST['harga_jual'] ?? '0');
-    $stok         = trim($_POST['stok'] ?? '0');
-    $stok_minimum = trim($_POST['stok_minimum'] ?? '0');
-    $rak          = trim($_POST['rak'] ?? '');
+    $input = barang_form_input($_POST);
+    $nilai = barang_form_nilai($input);
 
-    $harga_beli_clean = parse_money($harga_beli);
-    $harga_jual_clean = parse_money($harga_jual);
-    $stok_clean       = (int)$stok;
-    $stok_min_clean   = max(0, (int)$stok_minimum);
+    $kode_barang  = $input['kode_barang'];
+    $barcode      = $input['barcode'];
+    $nama_barang  = $input['nama_barang'];
+    $kategori_id  = $input['kategori_id'];
+    $merek        = $input['merek'];
+    $satuan       = $input['satuan'];
+    $harga_beli   = $input['harga_beli'];
+    $harga_jual   = $input['harga_jual'];
+    $stok         = $input['stok'];
+    $stok_minimum = $input['stok_minimum'];
+    $rak          = $input['rak'];
 
-    $uploadErr = null;
-    $fotoBaru = upload_gambar_aman('foto', 'barang', $uploadErr);
+    $uploadError = null;
+    $fotoBaru = upload_gambar_aman('foto', 'barang', $uploadError);
     $fotoFinal = $fotoBaru !== null ? $fotoBaru : ($foto_lama !== '' ? $foto_lama : null);
 
-    if (!csrf_check()) {
-        $error = 'Sesi tidak valid, silakan muat ulang halaman.';
-    } elseif ($uploadErr !== null) {
-        $error = $uploadErr;
-    } elseif ($kode_barang === '' || $nama_barang === '') {
-        $error = 'Kode barang dan nama barang wajib diisi.';
-    } elseif ($harga_beli_clean < 0 || $harga_jual_clean < 0 || $stok_clean < 0) {
-        $error = 'Harga dan stok tidak boleh bernilai negatif.';
-    } elseif (!in_array($satuan, SATUAN_OPTIONS, true)) {
-        $error = 'Satuan tidak valid. Pilih satuan yang tersedia.';
-    } elseif ($kategori_id <= 0) {
-        $error = 'Kategori wajib dipilih.';
-    } else {
-        try {
-            $cekKode = db()->prepare('SELECT id FROM barang WHERE (kode_barang = ? OR kode = ?) AND id != ? LIMIT 1');
-            $cekKode->execute([$kode_barang, $kode_barang, $id]);
+    $error = barang_form_validasi($input, $nilai, csrf_check(), $uploadError) ?? '';
 
-            $katStmt = db()->prepare('SELECT id, nama FROM kategori WHERE id = ? LIMIT 1');
-            $katStmt->execute([$kategori_id]);
-            $kategoriRow = $katStmt->fetch();
+    if ($error === '') {
+        $hasil = barang_perbarui($id, $input, $nilai, $fotoFinal);
 
-            if ($cekKode->fetch()) {
-                $error = 'Kode barang "' . e($kode_barang) . '" sudah digunakan oleh barang lain.';
-            } elseif (!$kategoriRow) {
-                $error = 'Kategori tidak valid. Pilih kategori yang tersedia.';
-            } else {
-                $upStmt = db()->prepare(
-                    'UPDATE barang
-                     SET kategori_id = ?, kode = ?, kode_barang = ?, barcode = ?,
-                         nama = ?, nama_barang = ?, merek = ?, kategori = ?, foto = ?,
-                         harga_beli = ?, harga_jual = ?, stok = ?, stok_minimum = ?, rak = ?, satuan = ?
-                     WHERE id = ?'
-                );
-                $upStmt->execute([
-                    $kategori_id,
-                    $kode_barang,
-                    $kode_barang,
-                    $barcode !== '' ? $barcode : null,
-                    $nama_barang,
-                    $nama_barang,
-                    $merek !== '' ? $merek : null,
-                    $kategoriRow['nama'],
-                    $fotoFinal,
-                    $harga_beli_clean,
-                    $harga_jual_clean,
-                    $stok_clean,
-                    $stok_min_clean,
-                    $rak !== '' ? $rak : null,
-                    $satuan,
+        if ($hasil['error'] !== null) {
+            $error = $hasil['error'];
+        } else {
+            if ((float)$barang['stok'] !== (float)$nilai['stok']) {
+                log_riwayat_stok(
                     $id,
-                ]);
-
-                if ((float)$barang['stok'] !== (float)$stok_clean) {
-                    log_riwayat_stok(
-                        $id,
-                        (int)current_user()['id'],
-                        'penyesuaian',
-                        $stok_clean - (float)$barang['stok'],
-                        (float)$barang['stok'],
-                        (float)$stok_clean,
-                        'Edit data barang'
-                    );
-                }
-
-                header('Location: barang.php?pesan=berhasil_ubah');
-                exit;
+                    (int)current_user()['id'],
+                    'penyesuaian',
+                    $nilai['stok'] - (float)$barang['stok'],
+                    (float)$barang['stok'],
+                    (float)$nilai['stok'],
+                    'Edit data barang'
+                );
             }
-        } catch (PDOException $ex) {
-            $sqlState = (string)$ex->getCode();
-            if ($sqlState === '23505' || $sqlState === '23000') {
-                $error = 'Kode barang atau barcode sudah digunakan oleh barang lain.';
-            } elseif ($sqlState === '23503') {
-                $error = 'Referensi kategori tidak valid.';
-            } elseif ($sqlState === '23502') {
-                $error = 'Terdapat kolom wajib yang masih kosong.';
-            } elseif ($sqlState === '22P02') {
-                $error = 'Format satuan atau angka tidak sesuai dengan aturan database.';
-            } else {
-                $error = 'Terjadi kesalahan saat menyimpan data barang.';
-            }
+
+            header('Location: barang.php?pesan=berhasil_ubah');
+            exit;
         }
     }
 }
 
-$semuaKategori = [];
-try {
-    $semuaKategori = db()->query('SELECT id, nama FROM kategori ORDER BY nama ASC')->fetchAll();
-} catch (Throwable $e) {
-    $semuaKategori = [];
-}
-$satuanOptions = defined('SATUAN_OPTIONS') ? SATUAN_OPTIONS : [];
-$satuanLabels = defined('SATUAN_LABELS') ? SATUAN_LABELS : [];
+$semuaKategori = barang_form_kategori_options();
+$satuanOptions = SATUAN_OPTIONS;
+$satuanLabels = SATUAN_LABELS;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -177,7 +113,7 @@ $satuanLabels = defined('SATUAN_LABELS') ? SATUAN_LABELS : [];
   </header>
 
   <main class="page-body">
-    <?php if ($error !== ''): ?>
+    <?php if ($error !== '') : ?>
       <div class="alert-box alert-err"><?= e($error) ?></div>
     <?php endif; ?>
 
@@ -189,7 +125,7 @@ $satuanLabels = defined('SATUAN_LABELS') ? SATUAN_LABELS : [];
 
         <div class="f-group">
           <label class="f-label" for="foto"><span>Foto Produk (Opsional)</span><span>Maks 2MB</span></label>
-          <?php if ($foto_lama !== '' && file_exists(__DIR__ . '/' . $foto_lama)): ?>
+          <?php if ($foto_lama !== '' && file_exists(__DIR__ . '/' . $foto_lama)) : ?>
             <img src="<?= e($foto_lama) ?>" alt="Foto saat ini" style="width:72px;height:72px;object-fit:cover;border-radius:12px;margin-bottom:8px;display:block;">
           <?php endif; ?>
           <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp" class="f-input" style="padding:8px;">
@@ -215,7 +151,7 @@ $satuanLabels = defined('SATUAN_LABELS') ? SATUAN_LABELS : [];
           <label class="f-label" for="kategori_id">Kategori Barang *</label>
           <select class="f-select" id="kategori_id" name="kategori_id" required>
             <option value="">-- Pilih Kategori --</option>
-            <?php foreach ($semuaKategori as $kat): ?>
+            <?php foreach ($semuaKategori as $kat) : ?>
               <option value="<?= (int)$kat['id'] ?>" <?= (int)$kategori_id === (int)$kat['id'] ? 'selected' : '' ?>>
                 <?= e($kat['nama']) ?>
               </option>
@@ -232,7 +168,7 @@ $satuanLabels = defined('SATUAN_LABELS') ? SATUAN_LABELS : [];
           <label class="f-label">Satuan Barang</label>
           <input type="hidden" name="satuan" id="satuanInput" value="<?= e($satuan) ?>">
           <div class="unit-grid" id="unitGrid">
-            <?php foreach ($satuanOptions as $opt): ?>
+            <?php foreach ($satuanOptions as $opt) : ?>
               <button type="button" class="unit-btn <?= $satuan === $opt ? 'active' : '' ?>" data-unit="<?= e($opt) ?>">
                 <?= e($satuanLabels[$opt] ?? strtoupper($opt)) ?>
               </button>

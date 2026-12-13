@@ -93,12 +93,19 @@ try {
         )->fetchAll();
         foreach ($rows as $r) {
             $j = (int)$r['jam'];
-            if ($j < 10) $buckets['08:00'] += (float)$r['omset'];
-            elseif ($j < 12) $buckets['10:00'] += (float)$r['omset'];
-            elseif ($j < 14) $buckets['12:00'] += (float)$r['omset'];
-            elseif ($j < 16) $buckets['14:00'] += (float)$r['omset'];
-            elseif ($j < 18) $buckets['16:00'] += (float)$r['omset'];
-            else $buckets['18:00'] += (float)$r['omset'];
+            if ($j < 10) {
+                $buckets['08:00'] += (float)$r['omset'];
+            } elseif ($j < 12) {
+                $buckets['10:00'] += (float)$r['omset'];
+            } elseif ($j < 14) {
+                $buckets['12:00'] += (float)$r['omset'];
+            } elseif ($j < 16) {
+                $buckets['14:00'] += (float)$r['omset'];
+            } elseif ($j < 18) {
+                $buckets['16:00'] += (float)$r['omset'];
+            } else {
+                $buckets['18:00'] += (float)$r['omset'];
+            }
         }
         foreach ($buckets as $lbl => $val) {
             $chartBars[] = ['label' => $lbl, 'val' => $val];
@@ -114,7 +121,9 @@ try {
         )->fetchAll();
         foreach ($rows as $r) {
             $d = (int)$r['dow'];
-            if (isset($hariMap[$d])) $buckets[$hariMap[$d]] = (float)$r['omset'];
+            if (isset($hariMap[$d])) {
+                $buckets[$hariMap[$d]] = (float)$r['omset'];
+            }
         }
         foreach ($buckets as $lbl => $val) {
             $chartBars[] = ['label' => $lbl, 'val' => $val];
@@ -140,7 +149,9 @@ try {
 
 $maxChart = 1.0;
 foreach ($chartBars as $cb) {
-    if ($cb['val'] > $maxChart) $maxChart = $cb['val'];
+    if ($cb['val'] > $maxChart) {
+        $maxChart = $cb['val'];
+    }
 }
 $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYesterday) * 100 : null;
 ?>
@@ -179,7 +190,9 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
           <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
-        <?php if ($stokMenipisCount > 0): ?><span class="notif-dot"></span><?php endif; ?>
+        <?php if ($stokMenipisCount > 0) :
+            ?><span class="notif-dot"></span><?php
+        endif; ?>
       </a>
     </div>
   </header>
@@ -202,9 +215,9 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         <div class="stat-label">Penjualan Hari Ini</div>
         <div class="stat-val"><?= e(rupiah($salesToday)) ?></div>
         <div class="stat-sub">
-          <?php if ($growthPct !== null): ?>
+          <?php if ($growthPct !== null) : ?>
             <span class="pill pill-olive"><?= ($growthPct >= 0 ? '+' : '') . number_format($growthPct, 0) ?>%</span> vs kemarin
-          <?php else: ?>
+          <?php else : ?>
             Belum ada pembanding kemarin
           <?php endif; ?>
         </div>
@@ -224,13 +237,13 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         </div>
       </a>
 
-      <?php if ($isOwner): ?>
+      <?php if ($isOwner) : ?>
       <div class="stat-box">
         <div class="stat-label">Estimasi Untung</div>
         <div class="stat-val" style="color:var(--primary);"><?= e(rupiah($profitToday)) ?></div>
         <div class="stat-sub">Margin ~<?= number_format($marginPct, 1, ',', '.') ?>%</div>
       </div>
-      <?php else: ?>
+      <?php else : ?>
       <a href="kasbon.php" class="stat-box">
         <div class="stat-label">Akses Kasir</div>
         <div class="stat-val" style="font-size:15px;">Siap Melayani</div>
@@ -252,7 +265,7 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
           </div>
           <span>Transaksi<br>Baru</span>
         </a>
-        <?php if ($isOwner): ?>
+        <?php if ($isOwner) : ?>
         <a href="tambah_barang.php" class="quick-btn">
           <div class="quick-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
@@ -265,7 +278,7 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
           </div>
           <span>Barang<br>Masuk</span>
         </a>
-        <?php else: ?>
+        <?php else : ?>
         <a href="barang.php" class="quick-btn">
           <div class="quick-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
@@ -294,14 +307,14 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         <h2 class="ui-card-title">Peringatan Stok Menipis</h2>
         <span class="pill pill-warn"><?= number_format($stokMenipisCount, 0, ',', '.') ?> Item</span>
       </div>
-      <?php if (empty($daftarMenipis)): ?>
+      <?php if (empty($daftarMenipis)) : ?>
         <p class="ui-card-sub">Semua stok barang aman.</p>
-      <?php else: ?>
+      <?php else : ?>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <?php foreach ($daftarMenipis as $item):
-            $nm = $item['nama_barang'] ?: $item['nama'];
-            $minVal = (float)$item['stok_minimum'] > 0 ? (float)$item['stok_minimum'] : STOK_MINIMUM_DEFAULT;
-          ?>
+          <?php foreach ($daftarMenipis as $item) :
+                $nm = $item['nama_barang'] ?: $item['nama'];
+                $minVal = (float)$item['stok_minimum'] > 0 ? (float)$item['stok_minimum'] : STOK_MINIMUM_DEFAULT;
+                ?>
             <div class="list-row">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                 <div class="avatar-sq"><?= e(inisial_barang($nm)) ?></div>
@@ -312,9 +325,9 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
                   </div>
                 </div>
               </div>
-              <?php if ($isOwner): ?>
+                <?php if ($isOwner) : ?>
                 <a href="barang_masuk.php?barang_id=<?= (int)$item['id'] ?>" class="pill pill-open" style="text-decoration:none;padding:7px 12px;">Restok</a>
-              <?php endif; ?>
+                <?php endif; ?>
             </div>
           <?php endforeach; ?>
         </div>
@@ -338,10 +351,10 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         </div>
       </div>
       <div class="bar-chart">
-        <?php foreach ($chartBars as $bar):
-          $pct = $maxChart > 0 ? round(($bar['val'] / $maxChart) * 100) : 0;
-          $isPeak = $bar['val'] > 0 && $bar['val'] >= $maxChart;
-        ?>
+        <?php foreach ($chartBars as $bar) :
+            $pct = $maxChart > 0 ? round(($bar['val'] / $maxChart) * 100) : 0;
+            $isPeak = $bar['val'] > 0 && $bar['val'] >= $maxChart;
+            ?>
           <div class="bar-col">
             <span class="bar-val"><?= $bar['val'] > 0 ? e(rupiah_singkat($bar['val'])) : '0' ?></span>
             <div class="bar-fill <?= $isPeak ? 'peak' : '' ?>" style="height: <?= max(6, $pct) ?>%;"></div>
@@ -357,14 +370,14 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         <h2 class="ui-card-title">Transaksi Terakhir</h2>
         <a href="laporan.php" style="font-size:12px;font-weight:700;color:var(--primary);text-decoration:none;">Semua</a>
       </div>
-      <?php if (empty($recentTrx)): ?>
+      <?php if (empty($recentTrx)) : ?>
         <p class="ui-card-sub">Belum ada transaksi penjualan tercatat.</p>
-      <?php else: ?>
+      <?php else : ?>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <?php foreach ($recentTrx as $trx):
-            $metode = strtolower((string)$trx['metode_bayar']);
-            $badgeClass = $metode === 'kasbon' ? 'pill-warn' : ($metode === 'qris' || $metode === 'transfer' ? 'pill-info' : 'pill-open');
-          ?>
+          <?php foreach ($recentTrx as $trx) :
+                $metode = strtolower((string)$trx['metode_bayar']);
+                $badgeClass = $metode === 'kasbon' ? 'pill-warn' : ($metode === 'qris' || $metode === 'transfer' ? 'pill-info' : 'pill-open');
+                ?>
             <div class="list-row">
               <div>
                 <div style="display:flex;align-items:center;gap:6px;">
