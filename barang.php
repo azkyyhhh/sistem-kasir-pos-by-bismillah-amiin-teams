@@ -1,76 +1,36 @@
 <?php
 require_once __DIR__ . '/backend/auth.php';
+require_once __DIR__ . '/backend/barang_query.php';
 require_login();
 
 $u = current_user();
 $isOwner = ($u['role'] ?? '') === 'owner';
 
-
-
 // Parameter pencarian & filter
-$cari = trim($_GET['cari'] ?? '');
-$kategori = trim($_GET['kategori'] ?? '');
+$filter = barang_filter_input($_GET);
+$cari = $filter['cari'];
+$kategori = $filter['kategori'];
 
-$sql = "SELECT * FROM barang WHERE 1=1";
-$params = [];
-
-if ($cari !== '') {
-    $sql .= " AND (kode_barang LIKE ? OR nama_barang LIKE ?)";
-    $params[] = '%' . $cari . '%';
-    $params[] = '%' . $cari . '%';
-}
-
-if ($kategori !== '') {
-    $sql .= " AND kategori = ?";
-    $params[] = $kategori;
-}
-
-$sql .= " ORDER BY id DESC";
-
-$stmt = db()->prepare($sql);
-$stmt->execute($params);
+// Query daftar barang
+$query = barang_filter_query($cari, $kategori);
+$stmt = db()->prepare($query['sql']);
+$stmt->execute($query['params']);
 $daftar_barang = $stmt->fetchAll();
 
 // Ambil daftar kategori unik untuk dropdown filter
-$katStmt = db()->query("SELECT DISTINCT kategori FROM barang WHERE kategori IS NOT NULL AND kategori != '' ORDER BY kategori ASC");
-$semua_kategori = $katStmt->fetchAll(PDO::FETCH_COLUMN);
+$semua_kategori = barang_kategori_unik();
 
 // Statistik Ringkas
-$statTotalItem = count($daftar_barang);
-$statTotalStok = 0;
-$statTotalAset = 0;
-$statStokKritis = 0;
-
-foreach ($daftar_barang as $b) {
-    $statTotalStok += (int)$b['stok'];
-    $statTotalAset += ((float)$b['harga_beli'] * (int)$b['stok']);
-    if ((int)$b['stok'] <= 5) {
-        $statStokKritis++;
-    }
-}
+$statistik = barang_statistik($daftar_barang);
+$statTotalItem = $statistik['total_item'];
+$statTotalStok = $statistik['total_stok'];
+$statTotalAset = $statistik['total_aset'];
+$statStokKritis = $statistik['stok_kritis'];
 
 // Pesan notifikasi
-$pesan = '';
-$tipe_pesan = 'ok';
-if (isset($_GET['pesan'])) {
-    if ($_GET['pesan'] === 'berhasil_tambah') {
-        $pesan = 'Barang baru berhasil ditambahkan!';
-    } elseif ($_GET['pesan'] === 'berhasil_ubah') {
-        $pesan = 'Data barang berhasil diperbarui!';
-    } elseif ($_GET['pesan'] === 'berhasil_hapus') {
-        $pesan = 'Data barang berhasil dihapus!';
-    }
-}
-if (isset($_GET['error'])) {
-    $tipe_pesan = 'err';
-    if ($_GET['error'] === 'tidak_ditemukan') {
-        $pesan = 'Data barang tidak ditemukan.';
-    } elseif ($_GET['error'] === 'akses_ditolak') {
-        $pesan = 'Aksi ditolak: hanya Owner yang berhak melakukan tindakan tersebut.';
-    } else {
-        $pesan = 'Terjadi kesalahan sistem.';
-    }
-}
+$notifikasi = barang_pesan($_GET);
+$pesan = $notifikasi['pesan'];
+$tipe_pesan = $notifikasi['tipe'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
