@@ -30,6 +30,67 @@ function barang_error_message(string $sqlState, string $aksi, string $kodeBarang
 }
 
 /**
+ * Apakah kode barang sudah dipakai baris lain?
+ */
+function barang_kode_dipakai(string $kode, int $kecualiId): bool
+{
+    $stmt = db()->prepare('SELECT id FROM barang WHERE kode_barang = ? AND id != ? LIMIT 1');
+    $stmt->execute([$kode, $kecualiId]);
+
+    return (bool)$stmt->fetch();
+}
+
+/**
+ * Insert satu baris barang.
+ *
+ * @param array<string, mixed> $input
+ * @param array<string, mixed> $nilai
+ */
+function barang_insert(array $input, array $nilai, string $kategoriNama): void
+{
+    $stmt = db()->prepare(
+        'INSERT INTO barang (kategori_id, kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    );
+    $stmt->execute([
+        $input['kategori_id'],
+        $input['kode_barang'],
+        $input['nama_barang'],
+        $kategoriNama,
+        $nilai['harga_beli'],
+        $nilai['harga_jual'],
+        $nilai['stok'],
+        $input['satuan'],
+    ]);
+}
+
+/**
+ * Update satu baris barang.
+ *
+ * @param array<string, mixed> $input
+ * @param array<string, mixed> $nilai
+ */
+function barang_update(int $id, array $input, array $nilai, string $kategoriNama): void
+{
+    $stmt = db()->prepare(
+        'UPDATE barang
+         SET kategori_id = ?, kode_barang = ?, nama_barang = ?, kategori = ?, harga_beli = ?, harga_jual = ?, stok = ?, satuan = ?
+         WHERE id = ?'
+    );
+    $stmt->execute([
+        $input['kategori_id'],
+        $input['kode_barang'],
+        $input['nama_barang'],
+        $kategoriNama,
+        $nilai['harga_beli'],
+        $nilai['harga_jual'],
+        $nilai['stok'],
+        $input['satuan'],
+        $id,
+    ]);
+}
+
+/**
  * Simpan barang baru.
  *
  * @param array<string, mixed> $input
@@ -44,20 +105,7 @@ function barang_simpan_baru(array $input, array $nilai): array
             return ['error' => 'Kategori tidak valid. Pilih kategori yang tersedia.'];
         }
 
-        $stmt = db()->prepare(
-            'INSERT INTO barang (kategori_id, kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        );
-        $stmt->execute([
-            $input['kategori_id'],
-            $input['kode_barang'],
-            $input['nama_barang'],
-            $kategoriRow['nama'],
-            $nilai['harga_beli'],
-            $nilai['harga_jual'],
-            $nilai['stok'],
-            $input['satuan'],
-        ]);
+        barang_insert($input, $nilai, (string)$kategoriRow['nama']);
 
         return ['error' => null];
     } catch (PDOException $ex) {
@@ -82,9 +130,7 @@ function barang_simpan_baru(array $input, array $nilai): array
 function barang_perbarui(int $id, array $input, array $nilai): array
 {
     try {
-        $cekKode = db()->prepare('SELECT id FROM barang WHERE kode_barang = ? AND id != ? LIMIT 1');
-        $cekKode->execute([$input['kode_barang'], $id]);
-        if ($cekKode->fetch()) {
+        if (barang_kode_dipakai((string)$input['kode_barang'], $id)) {
             return [
                 'error' => 'Kode barang "' . e((string)$input['kode_barang'])
                     . '" sudah digunakan oleh barang lain.',
@@ -96,22 +142,7 @@ function barang_perbarui(int $id, array $input, array $nilai): array
             return ['error' => 'Kategori tidak valid. Pilih kategori yang tersedia.'];
         }
 
-        $upStmt = db()->prepare(
-            'UPDATE barang
-             SET kategori_id = ?, kode_barang = ?, nama_barang = ?, kategori = ?, harga_beli = ?, harga_jual = ?, stok = ?, satuan = ?
-             WHERE id = ?'
-        );
-        $upStmt->execute([
-            $input['kategori_id'],
-            $input['kode_barang'],
-            $input['nama_barang'],
-            $kategoriRow['nama'],
-            $nilai['harga_beli'],
-            $nilai['harga_jual'],
-            $nilai['stok'],
-            $input['satuan'],
-            $id,
-        ]);
+        barang_update($id, $input, $nilai, (string)$kategoriRow['nama']);
 
         return ['error' => null];
     } catch (PDOException $ex) {
