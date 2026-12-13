@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/backend/auth.php';
 require_once __DIR__ . '/backend/barang_form.php';
+require_once __DIR__ . '/backend/barang_repository.php';
 require_role('owner'); // Khusus Owner yang berhak menambah barang
 
 $error = '';
@@ -28,42 +29,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = barang_form_validasi($input, $nilai, csrf_check()) ?? '';
 
     if ($error === '') {
-        try {
-            // kategori_id wajib merujuk baris di tabel kategori (FK barang_kategori_id_fkey)
-            $kategoriRow = barang_form_kategori((int)$input['kategori_id']);
+        $hasil = barang_simpan_baru($input, $nilai);
 
-            if (!$kategoriRow) {
-                $error = 'Kategori tidak valid. Pilih kategori yang tersedia.';
-            } else {
-                $stmt = db()->prepare(
-                    'INSERT INTO barang (kategori_id, kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-                );
-                $stmt->execute([
-                    $input['kategori_id'],
-                    $input['kode_barang'],
-                    $input['nama_barang'],
-                    $kategoriRow['nama'],
-                    $nilai['harga_beli'],
-                    $nilai['harga_jual'],
-                    $nilai['stok'],
-                    $input['satuan']
-                ]);
-
-                header('Location: barang.php?pesan=berhasil_tambah');
-                exit;
-            }
-        } catch (PDOException $ex) {
-            $code = (string)$ex->getCode();
-            if ($code === '23505' || $code === '23000') {
-                $error = 'Kode barang "' . e($kode_barang) . '" sudah ada. Gunakan kode lain.';
-            } elseif ($code === '23502') {
-                $error = 'Gagal menyimpan barang: ada kolom wajib yang kosong (' . $ex->getMessage() . ')';
-            } elseif ($code === '22P02') {
-                $error = 'Gagal menyimpan barang: nilai tidak valid (' . $ex->getMessage() . ')';
-            } else {
-                $error = 'Gagal menyimpan barang: ' . $ex->getMessage();
-            }
+        if ($hasil['error'] !== null) {
+            $error = $hasil['error'];
+        } else {
+            header('Location: barang.php?pesan=berhasil_tambah');
+            exit;
         }
     }
 }
