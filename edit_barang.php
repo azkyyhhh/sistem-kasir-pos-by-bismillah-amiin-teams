@@ -94,7 +94,7 @@ $satuanOptions = SATUAN_OPTIONS;
   </header>
 
   <main class="content-body">
-    <?php if ($error): ?>
+    <?php if ($error) : ?>
       <div class="alert alert-err" role="alert"><?= e($error) ?></div>
     <?php endif; ?>
 
@@ -126,7 +126,7 @@ $satuanOptions = SATUAN_OPTIONS;
             <label class="form-label" for="kategori_id">Kategori</label>
             <select id="kategori_id" name="kategori_id" required>
               <option value="">-- Pilih kategori --</option>
-              <?php foreach ($kategoriOptions as $kat): ?>
+              <?php foreach ($kategoriOptions as $kat) : ?>
                 <option value="<?= (int)$kat['id'] ?>" <?= (string)$kategori_id === (string)$kat['id'] ? 'selected' : '' ?>><?= e($kat['nama']) ?></option>
               <?php endforeach; ?>
             </select>
@@ -134,7 +134,7 @@ $satuanOptions = SATUAN_OPTIONS;
           <div class="form-group">
             <label class="form-label" for="satuan">Satuan</label>
             <select id="satuan" name="satuan" required>
-              <?php foreach ($satuanOptions as $satuanOpt): ?>
+              <?php foreach ($satuanOptions as $satuanOpt) : ?>
                 <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
               <?php endforeach; ?>
             </select>

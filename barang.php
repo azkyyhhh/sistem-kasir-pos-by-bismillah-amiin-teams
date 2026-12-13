@@ -65,7 +65,7 @@ $tipe_pesan = $notifikasi['tipe'];
       </div>
       <div class="header-right">
         <a href="dashboard.php" class="btn-secondary">&larr; Dashboard</a>
-        <?php if ($isOwner): ?>
+        <?php if ($isOwner) : ?>
           <a href="tambah_barang.php" class="btn-primary">+ Tambah Barang</a>
         <?php endif; ?>
       </div>
@@ -73,9 +73,9 @@ $tipe_pesan = $notifikasi['tipe'];
 
     <main class="content-body">
       <!-- Notifikasi -->
-      <?php if ($pesan): ?>
+      <?php if ($pesan) : ?>
         <div class="alert <?= $tipe_pesan === 'ok' ? 'alert-ok' : 'alert-err' ?>" role="status">
-          <?= e($pesan) ?>
+            <?= e($pesan) ?>
         </div>
       <?php endif; ?>
 
@@ -91,7 +91,7 @@ $tipe_pesan = $notifikasi['tipe'];
           <div class="stat-card-val"><?= number_format($statTotalStok, 0, ',', '.') ?> <small>Unit</small></div>
           <div class="stat-card-footer">Total stok sesuai filter</div>
         </div>
-        <?php if ($isOwner): ?>
+        <?php if ($isOwner) : ?>
         <div class="stat-card">
           <div class="stat-card-title">Estimasi Nilai Aset Modal</div>
           <div class="stat-card-val">Rp <?= number_format($statTotalAset, 0, ',', '.') ?></div>
@@ -125,15 +125,15 @@ $tipe_pesan = $notifikasi['tipe'];
             <label class="form-label" for="kategori">Kategori</label>
             <select id="kategori" name="kategori" class="filter-select">
               <option value="">-- Semua Kategori --</option>
-              <?php foreach ($semua_kategori as $kat): ?>
+              <?php foreach ($semua_kategori as $kat) : ?>
                 <option value="<?= e($kat) ?>" <?= $kategori === $kat ? 'selected' : '' ?>>
-                  <?= e($kat) ?>
+                    <?= e($kat) ?>
                 </option>
               <?php endforeach; ?>
             </select>
           </div>
           <button type="submit" class="btn-secondary">Filter</button>
-          <?php if ($cari !== '' || $kategori !== ''): ?>
+          <?php if ($cari !== '' || $kategori !== '') : ?>
             <a href="barang.php" class="btn-secondary" style="color: var(--accent-red);">Reset</a>
           <?php endif; ?>
         </form>
@@ -149,62 +149,62 @@ $tipe_pesan = $notifikasi['tipe'];
                 <th>Kode</th>
                 <th>Nama Barang</th>
                 <th>Kategori</th>
-                <?php if ($isOwner): ?>
+                <?php if ($isOwner) : ?>
                   <th style="text-align: right;">Harga Beli</th>
                 <?php endif; ?>
                 <th style="text-align: right;">Harga Jual</th>
-                <?php if ($isOwner): ?>
+                <?php if ($isOwner) : ?>
                   <th style="text-align: right;">Margin</th>
                 <?php endif; ?>
                 <th style="text-align: center;">Stok</th>
                 <th>Satuan</th>
-                <?php if ($isOwner): ?>
+                <?php if ($isOwner) : ?>
                   <th style="text-align: center; width: 140px;">Aksi</th>
                 <?php endif; ?>
               </tr>
             </thead>
             <tbody>
-              <?php if (empty($daftar_barang)): ?>
+              <?php if (empty($daftar_barang)) : ?>
                 <tr>
                   <td colspan="<?= $isOwner ? '10' : '7' ?>" class="empty-state">
                     Belum ada data barang yang ditemukan.
-                    <?php if ($isOwner): ?>
+                    <?php if ($isOwner) : ?>
                       <br><br>
                       <a href="tambah_barang.php" class="btn-primary btn-sm">+ Tambah Barang Pertama</a>
                     <?php endif; ?>
                   </td>
                 </tr>
-              <?php else: ?>
-                <?php $no = 1; foreach ($daftar_barang as $row):
-                  $stok = (int)$row['stok'];
-                  $stkClass = $stok <= 5 ? 'stock-danger' : ($stok <= 15 ? 'stock-warn' : 'stock-safe');
-                  $margin = (float)$row['harga_jual'] - (float)$row['harga_beli'];
-                ?>
+              <?php else : ?>
+                  <?php $no = 1; foreach ($daftar_barang as $row) :
+                        $stok = (int)$row['stok'];
+                        $stkClass = $stok <= 5 ? 'stock-danger' : ($stok <= 15 ? 'stock-warn' : 'stock-safe');
+                        $margin = (float)$row['harga_jual'] - (float)$row['harga_beli'];
+                        ?>
                   <tr>
                     <td><?= $no++ ?></td>
                     <td><span class="code-pill"><?= e($row['kode_barang']) ?></span></td>
                     <td><b><?= e($row['nama_barang']) ?></b></td>
                     <td><span class="badge-cat"><?= e($row['kategori']) ?></span></td>
-                    <?php if ($isOwner): ?>
+                        <?php if ($isOwner) : ?>
                       <td style="text-align: right; color: var(--text-muted);">
                         Rp <?= number_format($row['harga_beli'], 0, ',', '.') ?>
                       </td>
-                    <?php endif; ?>
+                        <?php endif; ?>
                     <td style="text-align: right; font-weight: 700; color: var(--primary-dark);">
                       Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?>
                     </td>
-                    <?php if ($isOwner): ?>
+                        <?php if ($isOwner) : ?>
                       <td style="text-align: right; font-size: 13px; color: <?= $margin >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' ?>;">
                         +Rp <?= number_format($margin, 0, ',', '.') ?>
                       </td>
-                    <?php endif; ?>
+                        <?php endif; ?>
                     <td style="text-align: center;">
                       <span class="badge-stock <?= $stkClass ?>">
                         <?= number_format($stok, 0, ',', '.') ?>
                       </span>
                     </td>
                     <td><?= e($row['satuan']) ?></td>
-                    <?php if ($isOwner): ?>
+                        <?php if ($isOwner) : ?>
                       <td>
                         <div class="action-group" style="justify-content: center;">
                           <a href="edit_barang.php?id=<?= (int)$row['id'] ?>" class="btn-edit-sm btn-sm">Edit</a>
@@ -215,9 +215,9 @@ $tipe_pesan = $notifikasi['tipe'];
                           </form>
                         </div>
                       </td>
-                    <?php endif; ?>
+                        <?php endif; ?>
                   </tr>
-                <?php endforeach; ?>
+                  <?php endforeach; ?>
               <?php endif; ?>
             </tbody>
           </table>

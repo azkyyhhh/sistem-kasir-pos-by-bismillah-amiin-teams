@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Tests\Unit;
+
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/backend/barang_form.php';

@@ -88,7 +88,7 @@ $satuanOptions = SATUAN_OPTIONS;
       <span>Lengkapi data produk untuk kasir dan kontrol stok</span>
     </section>
 
-    <?php if ($error): ?>
+    <?php if ($error) : ?>
       <div class="alert alert-err" role="alert"><?= e($error) ?></div>
     <?php endif; ?>
 
@@ -123,11 +123,11 @@ $satuanOptions = SATUAN_OPTIONS;
             <label class="form-label" for="kategori_id">Kategori</label>
             <select id="kategori_id" name="kategori_id" required>
               <option value="">-- Pilih kategori --</option>
-              <?php foreach ($kategoriOptions as $kat): ?>
+              <?php foreach ($kategoriOptions as $kat) : ?>
                 <option value="<?= (int)$kat['id'] ?>" <?= (string)$kategori_id === (string)$kat['id'] ? 'selected' : '' ?>><?= e($kat['nama']) ?></option>
               <?php endforeach; ?>
             </select>
-            <?php if (empty($kategoriOptions)): ?>
+            <?php if (empty($kategoriOptions)) : ?>
               <small style="color: var(--accent-red);">Belum ada kategori di database.</small>
             <?php endif; ?>
           </div>
@@ -135,11 +135,11 @@ $satuanOptions = SATUAN_OPTIONS;
             <label class="form-label" for="satuan">Satuan</label>
             <select id="satuan" name="satuan" required>
               <option value="">-- Pilih satuan --</option>
-              <?php foreach ($satuanOptions as $satuanOpt): ?>
+              <?php foreach ($satuanOptions as $satuanOpt) : ?>
                 <option value="<?= e($satuanOpt) ?>" <?= $satuan === $satuanOpt ? 'selected' : '' ?>><?= e($satuanOpt) ?></option>
               <?php endforeach; ?>
             </select>
-            <?php if (empty($satuanOptions)): ?>
+            <?php if (empty($satuanOptions)) : ?>
               <small style="color: var(--accent-red);">Belum ada satuan di database.</small>
             <?php endif; ?>
           </div>

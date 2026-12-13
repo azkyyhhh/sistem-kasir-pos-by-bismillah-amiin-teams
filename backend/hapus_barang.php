@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/auth.php';
 require_role('owner'); // Khusus Owner yang berhak menghapus data barang
 

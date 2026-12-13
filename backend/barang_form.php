@@ -1,4 +1,5 @@
 <?php
+
 // Logika form barang yang dipakai bersama oleh tambah_barang.php dan edit_barang.php.
 
 /**

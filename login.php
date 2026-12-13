@@ -121,7 +121,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
 
                     <!-- Pesan Error -->
-                    <?php if (!empty($error)): ?>
+                    <?php if (!empty($error)) : ?>
                         <div class="err" role="alert">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
                                 <circle cx="12" cy="12" r="10"></circle>

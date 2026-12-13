@@ -1,4 +1,5 @@
 <?php
+
 // Operasi simpan/perbarui barang dan pemetaan pesan error database.
 
 require_once __DIR__ . '/barang_form.php';

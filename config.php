@@ -1,4 +1,5 @@
 <?php
+
 // ============================================================
 // Konfigurasi & fungsi bantu. Di-include oleh semua halaman.
 // ============================================================
@@ -12,7 +13,9 @@ if (file_exists($envFile)) {
     $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
         $line = trim($line);
-        if ($line === '' || strpos($line, '#') === 0) continue;
+        if ($line === '' || strpos($line, '#') === 0) {
+            continue;
+        }
         if (strpos($line, '=') !== false) {
             [$key, $val] = explode('=', $line, 2);
             $_ENV[trim($key)] = trim(trim($val), " '\";");
@@ -27,7 +30,7 @@ define('DB_PORT', (int)($_ENV['DB_PORT'] ?? (DB_DRIVER === 'pgsql' ? 5432 : 3306
 define('DB_NAME', $_ENV['DB_NAME'] ?? (DB_DRIVER === 'pgsql' ? 'postgres' : 'amanah_store'));
 define('DB_USER', $_ENV['DB_USER'] ?? (DB_DRIVER === 'pgsql' ? 'postgres' : 'root'));
 define('DB_PASS', $_ENV['DB_PASS'] ?? ''); // Di GitHub selalu kosong & aman!
-    
+
 // --- Sesi: cookie tidak bisa dibaca JavaScript & aman dari CSRF lintas situs ---
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -91,7 +94,9 @@ const STOK_MINIMUM_DEFAULT = 5;
 function parse_money(string $nilai): float
 {
     $nilai = trim($nilai);
-    if ($nilai === '') return 0.0;
+    if ($nilai === '') {
+        return 0.0;
+    }
     $nilai = str_replace([' ', "\xC2\xA0"], '', $nilai); // buang spasi & non-breaking space
     $adaTitik = strpos($nilai, '.') !== false;
     $adaKoma = strpos($nilai, ',') !== false;

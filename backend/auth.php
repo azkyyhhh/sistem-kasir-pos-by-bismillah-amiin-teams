@@ -1,4 +1,5 @@
 <?php
+
 // ============================================================
 // Pemeriksaan login & hak akses. Pakai di halaman yang dilindungi:
 //   require 'auth.php';

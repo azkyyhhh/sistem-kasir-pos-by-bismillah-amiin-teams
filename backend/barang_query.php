@@ -1,4 +1,5 @@
 <?php
+
 // Logika pencarian, statistik, dan pesan notifikasi halaman barang.php.
 
 /**
