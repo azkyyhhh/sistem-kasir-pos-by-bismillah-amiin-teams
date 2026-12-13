@@ -81,7 +81,14 @@ function csrf_check(): bool
 }
 
 // Satuan barang (menyamai enum satuan_barang di database).
-const SATUAN_OPTIONS = ['pcs', 'kg', 'botol', 'dus'];
+const SATUAN_OPTIONS = ['pcs', 'kg', 'botol', 'dus', 'karung'];
+const SATUAN_LABELS = [
+    'pcs'    => 'Pcs / Bungkus',
+    'kg'     => 'Kg',
+    'botol'  => 'Botol / Pouch',
+    'dus'    => 'Dus / Karton',
+    'karung' => 'Karung',
+];
 
 // Parse angka aman (harga/stok) ke float terbatas.
 // Mendukung desimal titik & koma; tidak membuang digit desimal.

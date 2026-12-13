@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nama = $email = '';
         } catch (PDOException $ex) {
             // 23000 = pelanggaran UNIQUE (email sudah terdaftar)
-            $error = $ex->getCode() === '23000'
+            $error = in_array((string)$ex->getCode(), ['23000', '23505'], true)
                 ? 'Email tersebut sudah terdaftar.'
                 : 'Terjadi kesalahan saat menyimpan data.';
         }
