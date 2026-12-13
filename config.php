@@ -88,24 +88,24 @@ const STOK_MINIMUM_DEFAULT = 5;
 
 // Parse angka aman (harga/stok) ke float terbatas.
 // Mendukung desimal titik & koma; tidak membuang digit desimal.
-function parse_money(string $v): float
+function parse_money(string $nilai): float
 {
-    $v = trim($v);
-    if ($v === '') return 0.0;
-    $v = str_replace([' ', "\xC2\xA0"], '', $v); // buang spasi & non-breaking space
-    $hasDot = strpos($v, '.') !== false;
-    $hasComma = strpos($v, ',') !== false;
-    if ($hasDot && $hasComma) {
+    $nilai = trim($nilai);
+    if ($nilai === '') return 0.0;
+    $nilai = str_replace([' ', "\xC2\xA0"], '', $nilai); // buang spasi & non-breaking space
+    $adaTitik = strpos($nilai, '.') !== false;
+    $adaKoma = strpos($nilai, ',') !== false;
+    if ($adaTitik && $adaKoma) {
         // pemisah terakhir menandakan desimal
-        if (strrpos($v, ',') > strrpos($v, '.')) {
-            $v = str_replace('.', '', $v);   // '.' sebagai ribuan
-            $v = str_replace(',', '.', $v);  // ',' sebagai desimal
+        if (strrpos($nilai, ',') > strrpos($nilai, '.')) {
+            $nilai = str_replace('.', '', $nilai);   // '.' sebagai ribuan
+            $nilai = str_replace(',', '.', $nilai);  // ',' sebagai desimal
         } else {
-            $v = str_replace(',', '', $v);   // ',' sebagai ribuan
+            $nilai = str_replace(',', '', $nilai);   // ',' sebagai ribuan
         }
-    } elseif ($hasComma) {
-        $v = str_replace(',', '.', $v);      // ',' sebagai desimal
+    } elseif ($adaKoma) {
+        $nilai = str_replace(',', '.', $nilai);      // ',' sebagai desimal
     }
-    $n = (float)$v;
-    return is_finite($n) ? $n : 0.0;
+    $angka = (float)$nilai;
+    return is_finite($angka) ? $angka : 0.0;
 }

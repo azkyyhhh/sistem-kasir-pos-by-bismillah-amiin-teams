@@ -1,8 +1,8 @@
 <?php
 require_once __DIR__ . '/backend/auth.php';
 require_login();
-$u = current_user();
-$isOwner = ($u['role'] ?? '') === 'owner';
+$user = current_user();
+$isOwner = ($user['role'] ?? '') === 'owner';
 
 // Statistik singkat untuk dashboard
 $totalBarang = 0;
@@ -54,9 +54,9 @@ try {
     <section class="welcome-card">
       <div>
         <div class="welcome-date">MENU OPERASIONAL TOKO</div>
-        <h1 class="welcome-name">Halo, <?= e($u['nama']) ?>! 👋</h1>
+        <h1 class="welcome-name">Halo, <?= e($user['nama']) ?>! 👋</h1>
       </div>
-      <div class="pill-badge yellow"><?= e($u['role']) ?></div>
+      <div class="pill-badge yellow"><?= e($user['role']) ?></div>
     </section>
 
     <!-- Statistik Ringkas -->

@@ -3,8 +3,8 @@ require_once __DIR__ . '/backend/auth.php';
 require_once __DIR__ . '/backend/barang_query.php';
 require_login();
 
-$u = current_user();
-$isOwner = ($u['role'] ?? '') === 'owner';
+$user = current_user();
+$isOwner = ($user['role'] ?? '') === 'owner';
 
 // Parameter pencarian & filter
 $filter = barang_filter_input($_GET);
@@ -60,7 +60,7 @@ $tipe_pesan = $notifikasi['tipe'];
         </div>
         <div class="header-title-group">
           <h1>Data Barang &amp; Stok</h1>
-          <p><?= number_format($statTotalItem, 0, ',', '.') ?> Produk terdaftar &bull; <?= e($u['role']) ?>: <?= e($u['nama']) ?></p>
+          <p><?= number_format($statTotalItem, 0, ',', '.') ?> Produk terdaftar &bull; <?= e($user['role']) ?>: <?= e($user['nama']) ?></p>
         </div>
       </div>
       <div class="header-right">

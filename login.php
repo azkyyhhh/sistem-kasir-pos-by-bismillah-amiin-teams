@@ -30,14 +30,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $user = $stmt->fetch();
 
         $hash = $user['password_hash'] ?? HASH_PALSU;
-        $ok   = password_verify($password, $hash) && $user;
+        $kredensialValid = password_verify($password, $hash) && $user;
 
-        if ($ok) {
+        if ($kredensialValid) {
             // Hash lama diperbarui otomatis bila algoritma bawaan PHP berubah.
             if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
-                $baru = password_hash($password, PASSWORD_DEFAULT);
+                $hashBaru = password_hash($password, PASSWORD_DEFAULT);
                 db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
-                    ->execute([$baru, $user['id']]);
+                    ->execute([$hashBaru, $user['id']]);
             }
             session_regenerate_id(true);   // cegah session fixation
             $_SESSION['user'] = [
