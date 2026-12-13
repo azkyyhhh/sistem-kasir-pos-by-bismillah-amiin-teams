@@ -62,8 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 <form method="post" action="tambah_kasir.php">
   <h2>Tambah Kasir</h2>
-  <?php if ($pesan): ?><div class="ok"><?= e($pesan) ?></div><?php endif; ?>
-  <?php if ($error): ?><div class="err"><?= e($error) ?></div><?php endif; ?>
+  <?php if ($pesan) :
+        ?><div class="ok"><?= e($pesan) ?></div><?php
+  endif; ?>
+  <?php if ($error) :
+        ?><div class="err"><?= e($error) ?></div><?php
+  endif; ?>
   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
   <label>Nama</label><input name="nama" value="<?= e($nama) ?>" required>
   <label>Email</label><input type="email" name="email" value="<?= e($email) ?>" required>

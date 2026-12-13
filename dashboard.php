@@ -4,8 +4,8 @@ require_once __DIR__ . '/backend/helpers.php';
 require_once __DIR__ . '/backend/layout.php';
 require_login();
 
-$u = current_user();
-$isOwner = ($u['role'] ?? '') === 'owner';
+$user = current_user();
+$isOwner = ($user['role'] ?? '') === 'owner';
 $pdo = db();
 $toko = get_pengaturan_toko();
 $sedangBuka = toko_sedang_buka($toko);
@@ -24,13 +24,13 @@ try {
     $totalBarang = (int)$pdo->query("SELECT COUNT(*) FROM barang WHERE is_aktif = true")->fetchColumn();
     $stokHabisCount = (int)$pdo->query("SELECT COUNT(*) FROM barang WHERE is_aktif = true AND stok <= 0")->fetchColumn();
     $stokMenipisCount = (int)$pdo->query(
-        "SELECT COUNT(*) FROM barang WHERE is_aktif = true AND stok <= (CASE WHEN stok_minimum > 0 THEN stok_minimum ELSE 5 END)"
+        "SELECT COUNT(*) FROM barang WHERE is_aktif = true AND stok <= (CASE WHEN stok_minimum > 0 THEN stok_minimum ELSE " . STOK_MINIMUM_DEFAULT . " END)"
     )->fetchColumn();
 
     $daftarMenipis = $pdo->query(
         "SELECT id, nama_barang, nama, stok, stok_minimum, satuan
          FROM barang
-         WHERE is_aktif = true AND stok <= (CASE WHEN stok_minimum > 0 THEN stok_minimum ELSE 5 END)
+         WHERE is_aktif = true AND stok <= (CASE WHEN stok_minimum > 0 THEN stok_minimum ELSE " . STOK_MINIMUM_DEFAULT . " END)
          ORDER BY stok ASC, id ASC
          LIMIT 3"
     )->fetchAll();
@@ -170,7 +170,7 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
       </div>
       <div>
         <div class="top-bar-title"><?= e($toko['nama_toko']) ?></div>
-        <div class="top-bar-sub"><?= e(ucfirst($u['role'] ?? 'kasir')) ?></div>
+        <div class="top-bar-sub"><?= e(ucfirst($user['role'] ?? 'kasir')) ?></div>
       </div>
     </div>
     <div class="top-bar-actions">
@@ -189,7 +189,7 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
     <section class="ui-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
       <div>
         <div class="ui-card-sub"><?= e(tanggal_indonesia()) ?></div>
-        <h1 style="font-size:18px;font-weight:800;margin-top:3px;"><?= e(sapaan_waktu()) ?>, <?= e($u['nama']) ?>!</h1>
+        <h1 style="font-size:18px;font-weight:800;margin-top:3px;"><?= e(sapaan_waktu()) ?>, <?= e($user['nama']) ?>!</h1>
       </div>
       <span class="pill <?= $sedangBuka ? 'pill-open' : 'pill-closed' ?>">
         <span class="dot"></span> <?= $sedangBuka ? 'Toko Buka' : 'Toko Tutup' ?>
@@ -300,7 +300,7 @@ $growthPct = $salesYesterday > 0 ? (($salesToday - $salesYesterday) / $salesYest
         <div style="display:flex;flex-direction:column;gap:8px;">
           <?php foreach ($daftarMenipis as $item):
             $nm = $item['nama_barang'] ?: $item['nama'];
-            $minVal = (float)$item['stok_minimum'] > 0 ? (float)$item['stok_minimum'] : 5;
+            $minVal = (float)$item['stok_minimum'] > 0 ? (float)$item['stok_minimum'] : STOK_MINIMUM_DEFAULT;
           ?>
             <div class="list-row">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
