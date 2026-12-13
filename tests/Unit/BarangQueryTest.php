@@ -55,6 +55,16 @@ final class BarangQueryTest extends TestCase
         $this->assertSame(2, $statistik['stok_kritis']);
     }
 
+    public function testStatistikBatasStokKritisMengikutiKonstanta(): void
+    {
+        $statistik = barang_statistik([
+            ['stok' => STOK_MINIMUM_DEFAULT, 'harga_beli' => 0],
+            ['stok' => STOK_MINIMUM_DEFAULT + 1, 'harga_beli' => 0],
+        ]);
+
+        $this->assertSame(1, $statistik['stok_kritis']);
+    }
+
     public function testPesanBerhasil(): void
     {
         $notifikasi = barang_pesan(['pesan' => 'berhasil_tambah']);

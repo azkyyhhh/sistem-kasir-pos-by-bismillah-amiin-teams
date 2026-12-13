@@ -71,7 +71,7 @@ function barang_statistik(array $daftarBarang): array
         $stok = (int)$barang['stok'];
         $totalStok += $stok;
         $totalAset += ((float)$barang['harga_beli'] * $stok);
-        if ($stok <= 5) {
+        if ($stok <= STOK_MINIMUM_DEFAULT) {
             $stokKritis++;
         }
     }

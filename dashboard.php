@@ -9,7 +9,7 @@ $totalBarang = 0;
 $stokMenipis = 0;
 try {
     $totalBarang = (int)db()->query("SELECT COUNT(*) FROM barang")->fetchColumn();
-    $stokMenipis = (int)db()->query("SELECT COUNT(*) FROM barang WHERE stok <= 5")->fetchColumn();
+    $stokMenipis = (int)db()->query('SELECT COUNT(*) FROM barang WHERE stok <= ' . STOK_MINIMUM_DEFAULT)->fetchColumn();
 } catch (Exception $e) {
     // Tabel barang belum di-query
 }
@@ -79,7 +79,7 @@ try {
           </div>
         </div>
         <div class="stat-card-footer <?= $stokMenipis > 0 ? 'text-danger-warning' : '' ?>">
-          <span>Stok &le; 5 perlu dicek</span>
+          <span>Stok &le; <?= STOK_MINIMUM_DEFAULT ?> perlu dicek</span>
         </div>
       </div>
     </section>

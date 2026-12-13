@@ -83,6 +83,9 @@ function csrf_check(): bool
 // Satuan barang (menyamai enum satuan_barang di database).
 const SATUAN_OPTIONS = ['pcs', 'kg', 'botol', 'dus'];
 
+// Ambang stok dianggap kritis bila barang tidak punya stok minimum sendiri.
+const STOK_MINIMUM_DEFAULT = 5;
+
 // Parse angka aman (harga/stok) ke float terbatas.
 // Mendukung desimal titik & koma; tidak membuang digit desimal.
 function parse_money(string $v): float
