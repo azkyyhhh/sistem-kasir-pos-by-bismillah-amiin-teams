@@ -1,15 +1,15 @@
 <?php
 require_once __DIR__ . '/backend/auth.php';
 require_login();
-$u = current_user();
-$isOwner = ($u['role'] ?? '') === 'owner';
+$user = current_user();
+$isOwner = ($user['role'] ?? '') === 'owner';
 
 // Statistik singkat untuk dashboard
 $totalBarang = 0;
 $stokMenipis = 0;
 try {
     $totalBarang = (int)db()->query("SELECT COUNT(*) FROM barang")->fetchColumn();
-    $stokMenipis = (int)db()->query("SELECT COUNT(*) FROM barang WHERE stok <= 5")->fetchColumn();
+    $stokMenipis = (int)db()->query('SELECT COUNT(*) FROM barang WHERE stok <= ' . STOK_MINIMUM_DEFAULT)->fetchColumn();
 } catch (Exception $e) {
     // Tabel barang belum di-query
 }
@@ -54,9 +54,9 @@ try {
     <section class="welcome-card">
       <div>
         <div class="welcome-date">MENU OPERASIONAL TOKO</div>
-        <h1 class="welcome-name">Halo, <?= e($u['nama']) ?>! 👋</h1>
+        <h1 class="welcome-name">Halo, <?= e($user['nama']) ?>! 👋</h1>
       </div>
-      <div class="pill-badge yellow"><?= e($u['role']) ?></div>
+      <div class="pill-badge yellow"><?= e($user['role']) ?></div>
     </section>
 
     <!-- Statistik Ringkas -->
@@ -79,7 +79,7 @@ try {
           </div>
         </div>
         <div class="stat-card-footer <?= $stokMenipis > 0 ? 'text-danger-warning' : '' ?>">
-          <span>Stok &le; 5 perlu dicek</span>
+          <span>Stok &le; <?= STOK_MINIMUM_DEFAULT ?> perlu dicek</span>
         </div>
       </div>
     </section>
@@ -102,7 +102,7 @@ try {
           <span class="action-btn-label"><?= $isOwner ? 'Kelola<br>Barang' : 'Lihat<br>Katalog' ?></span>
         </a>
 
-        <?php if ($isOwner): ?>
+        <?php if ($isOwner) : ?>
           <a href="tambah_barang.php" class="quick-action-btn">
             <div class="action-icon-circle" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">

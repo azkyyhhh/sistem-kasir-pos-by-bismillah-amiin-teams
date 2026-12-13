@@ -30,14 +30,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $user = $stmt->fetch();
 
         $hash = $user['password_hash'] ?? HASH_PALSU;
-        $ok   = password_verify($password, $hash) && $user;
+        $kredensialValid = password_verify($password, $hash) && $user;
 
-        if ($ok) {
+        if ($kredensialValid) {
             // Hash lama diperbarui otomatis bila algoritma bawaan PHP berubah.
             if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
-                $baru = password_hash($password, PASSWORD_DEFAULT);
+                $hashBaru = password_hash($password, PASSWORD_DEFAULT);
                 db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
-                    ->execute([$baru, $user['id']]);
+                    ->execute([$hashBaru, $user['id']]);
             }
             session_regenerate_id(true);   // cegah session fixation
             $_SESSION['user'] = [
@@ -121,7 +121,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
 
                     <!-- Pesan Error -->
-                    <?php if (!empty($error)): ?>
+                    <?php if (!empty($error)) : ?>
                         <div class="err" role="alert">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
                                 <circle cx="12" cy="12" r="10"></circle>

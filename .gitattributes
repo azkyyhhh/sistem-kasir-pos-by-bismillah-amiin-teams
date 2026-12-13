@@ -1,0 +1,3 @@
+# Normalisasi line ending agar PSR-12 konsisten di Windows maupun Linux.
+* text=auto
+*.php text eol=lf
