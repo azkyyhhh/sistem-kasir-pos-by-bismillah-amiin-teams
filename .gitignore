@@ -1,6 +1,12 @@
 # Environment and local secret configuration
 .env
 
+# Composer & test tooling
+/vendor/
+composer.phar
+.phpunit.result.cache
+.phpunit.cache/
+
 # VS Code settings
 .vscode/
 
