@@ -25,7 +25,8 @@ Dokumen ini diperbarui untuk mencerminkan perkembangan proyek dari prototipe hal
    - **`backend/hapus_barang.php`**: Penghapusan data barang khusus `owner` melalui `POST` + validasi CSRF.
 
 4. **Peningkatan Responsivitas Halaman PHP**
-   - Penambahan media queries responsif pada `dashboard.php`, `barang.php`, `tambah_barang.php`, dan `edit_barang.php` agar tetap nyaman digunakan pada layar ponsel maupun desktop.
+   - Lapisan responsif bersama `css/responsive.css` dipakai seluruh halaman operasional PHP dengan tiga breakpoint: ponsel kecil (≤380px), tablet/POS landscape (641–1023px), dan desktop (≥1024px).
+   - Di desktop, bottom navigation berubah menjadi sidebar kiri, konten memakai grid dua kolom (dashboard, kasir, kasbon, laporan, pengaturan), katalog barang melebar otomatis, dan panel checkout/keranjang tetap terlihat (sticky). Tampilan ponsel tetap mobile-first dengan bottom navigation.
 
 5. **Penambahan Prototipe UI Frontend Baru (`public/`, `css/`, `script/`)** *(Belum Terintegrasi Backend)*
    - Tersedia prototipe antarmuka statis bergaya mobile-first untuk **Dashboard** (`public/dashboard.html`, `public/index.html`), **Kasir POS** (`public/kasir.html`), **Katalog Barang** (`public/data-barang.html`), dan **Tambah Barang** (`public/tambah-barang.html`) beserta stylesheet di `css/` dan interaktivitas dasar di `script/`.
@@ -69,6 +70,8 @@ sistem-kasir-pos-by-bismillah-amiin-teams/
 ├── css/
 │   ├── style.css             # Styling responsif halaman login (login.php / index.html)
 │   ├── global.css            # Stylesheet master prototipe UI di public/
+│   ├── pos-ui.css            # Komponen UI bersama halaman PHP operasional
+│   ├── responsive.css        # Breakpoint tablet & desktop untuk halaman PHP
 │   ├── dashboard.css         # Stylesheet prototipe dashboard
 │   ├── data-barang.css       # Stylesheet prototipe katalog barang
 │   ├── kasir.css             # Stylesheet prototipe kasir POS

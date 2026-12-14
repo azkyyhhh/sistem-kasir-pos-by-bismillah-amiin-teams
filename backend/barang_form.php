@@ -16,13 +16,17 @@ function barang_form_input(array $source): array
     }
 
     return [
-        'kode_barang' => trim((string)($source['kode_barang'] ?? '')),
-        'nama_barang' => trim((string)($source['nama_barang'] ?? '')),
-        'kategori_id' => (int)($source['kategori_id'] ?? 0),
-        'satuan'      => $satuan,
-        'harga_beli'  => trim((string)($source['harga_beli'] ?? '0')),
-        'harga_jual'  => trim((string)($source['harga_jual'] ?? '0')),
-        'stok'        => trim((string)($source['stok'] ?? '0')),
+        'kode_barang'  => trim((string)($source['kode_barang'] ?? '')),
+        'barcode'      => trim((string)($source['barcode'] ?? '')),
+        'nama_barang'  => trim((string)($source['nama_barang'] ?? '')),
+        'kategori_id'  => (int)($source['kategori_id'] ?? 0),
+        'merek'        => trim((string)($source['merek'] ?? '')),
+        'satuan'       => $satuan,
+        'harga_beli'   => trim((string)($source['harga_beli'] ?? '0')),
+        'harga_jual'   => trim((string)($source['harga_jual'] ?? '0')),
+        'stok'         => trim((string)($source['stok'] ?? '0')),
+        'stok_minimum' => trim((string)($source['stok_minimum'] ?? '0')),
+        'rak'          => trim((string)($source['rak'] ?? '')),
     ];
 }
 
@@ -30,14 +34,15 @@ function barang_form_input(array $source): array
  * Ubah nilai form menjadi angka yang siap disimpan.
  *
  * @param array<string, mixed> $input
- * @return array{harga_beli: float, harga_jual: float, stok: int}
+ * @return array{harga_beli: float, harga_jual: float, stok: int, stok_minimum: int}
  */
 function barang_form_nilai(array $input): array
 {
     return [
-        'harga_beli' => parse_money((string)$input['harga_beli']),
-        'harga_jual' => parse_money((string)$input['harga_jual']),
-        'stok'       => (int)$input['stok'],
+        'harga_beli'   => parse_money((string)$input['harga_beli']),
+        'harga_jual'   => parse_money((string)$input['harga_jual']),
+        'stok'         => (int)$input['stok'],
+        'stok_minimum' => max(0, (int)($input['stok_minimum'] ?? 0)),
     ];
 }
 
@@ -47,10 +52,17 @@ function barang_form_nilai(array $input): array
  * @param array<string, mixed> $input
  * @param array<string, mixed> $nilai
  */
-function barang_form_validasi(array $input, array $nilai, bool $csrfValid): ?string
-{
+function barang_form_validasi(
+    array $input,
+    array $nilai,
+    bool $csrfValid,
+    ?string $uploadError = null
+): ?string {
     if (!$csrfValid) {
         return 'Sesi tidak valid, silakan muat ulang halaman.';
+    }
+    if ($uploadError !== null) {
+        return $uploadError;
     }
     if ($input['kode_barang'] === '' || $input['nama_barang'] === '') {
         return 'Kode barang dan nama barang wajib diisi.';

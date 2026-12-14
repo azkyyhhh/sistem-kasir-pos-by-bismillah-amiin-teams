@@ -9,24 +9,24 @@ require_once __DIR__ . '/barang_form.php';
  *
  * @param string $aksi 'simpan' atau 'perbarui'
  */
-function barang_error_message(string $sqlState, string $aksi, string $kodeBarang, string $detail): string
+function barang_error_message(string $sqlState, string $aksi): string
 {
-    $kataKerja = $aksi === 'simpan' ? 'menyimpan' : 'memperbarui';
-
+    if ($sqlState === '23505' || $sqlState === '23000') {
+        return 'Kode barang atau barcode sudah digunakan oleh barang lain.';
+    }
+    if ($sqlState === '23503') {
+        return 'Referensi kategori tidak valid.';
+    }
     if ($sqlState === '23502') {
-        return 'Gagal ' . $kataKerja . ' barang: ada kolom wajib yang kosong (' . $detail . ')';
+        return 'Terdapat kolom wajib yang masih kosong.';
     }
     if ($sqlState === '22P02') {
-        return 'Gagal ' . $kataKerja . ' barang: nilai tidak valid (' . $detail . ')';
-    }
-    if ($sqlState === '23505' || ($aksi === 'simpan' && $sqlState === '23000')) {
-        // e() dipertahankan agar output persis sama dengan kode lama.
-        return $aksi === 'simpan'
-            ? 'Kode barang "' . e($kodeBarang) . '" sudah ada. Gunakan kode lain.'
-            : 'Kode barang "' . e($kodeBarang) . '" sudah digunakan oleh barang lain.';
+        return 'Format satuan atau angka tidak sesuai dengan aturan database.';
     }
 
-    return 'Gagal ' . $kataKerja . ' barang: ' . $detail;
+    return $aksi === 'simpan'
+        ? 'Terjadi kesalahan saat menyimpan data barang.'
+        : 'Terjadi kesalahan saat memperbarui data barang.';
 }
 
 /**
@@ -34,8 +34,10 @@ function barang_error_message(string $sqlState, string $aksi, string $kodeBarang
  */
 function barang_kode_dipakai(string $kode, int $kecualiId): bool
 {
-    $stmt = db()->prepare('SELECT id FROM barang WHERE kode_barang = ? AND id != ? LIMIT 1');
-    $stmt->execute([$kode, $kecualiId]);
+    $stmt = db()->prepare(
+        'SELECT id FROM barang WHERE (kode_barang = ? OR kode = ?) AND id != ? LIMIT 1'
+    );
+    $stmt->execute([$kode, $kode, $kecualiId]);
 
     return (bool)$stmt->fetch();
 }
@@ -46,20 +48,28 @@ function barang_kode_dipakai(string $kode, int $kecualiId): bool
  * @param array<string, mixed> $input
  * @param array<string, mixed> $nilai
  */
-function barang_insert(array $input, array $nilai, string $kategoriNama): void
+function barang_insert(array $input, array $nilai, string $kategoriNama, ?string $fotoPath = null): void
 {
     $stmt = db()->prepare(
-        'INSERT INTO barang (kategori_id, kode_barang, nama_barang, kategori, harga_beli, harga_jual, stok, satuan)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        'INSERT INTO barang (kategori_id, kode, kode_barang, barcode, nama, nama_barang, merek, kategori, foto,
+                             harga_beli, harga_jual, stok, stok_minimum, rak, satuan)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         $input['kategori_id'],
         $input['kode_barang'],
+        $input['kode_barang'],
+        $input['barcode'] !== '' ? $input['barcode'] : null,
         $input['nama_barang'],
+        $input['nama_barang'],
+        $input['merek'] !== '' ? $input['merek'] : null,
         $kategoriNama,
+        $fotoPath,
         $nilai['harga_beli'],
         $nilai['harga_jual'],
         $nilai['stok'],
+        $nilai['stok_minimum'],
+        $input['rak'] !== '' ? $input['rak'] : null,
         $input['satuan'],
     ]);
 }
@@ -70,21 +80,34 @@ function barang_insert(array $input, array $nilai, string $kategoriNama): void
  * @param array<string, mixed> $input
  * @param array<string, mixed> $nilai
  */
-function barang_update(int $id, array $input, array $nilai, string $kategoriNama): void
-{
+function barang_update(
+    int $id,
+    array $input,
+    array $nilai,
+    string $kategoriNama,
+    ?string $fotoPath = null
+): void {
     $stmt = db()->prepare(
         'UPDATE barang
-         SET kategori_id = ?, kode_barang = ?, nama_barang = ?, kategori = ?, harga_beli = ?, harga_jual = ?, stok = ?, satuan = ?
+         SET kategori_id = ?, kode = ?, kode_barang = ?, barcode = ?, nama = ?, nama_barang = ?, merek = ?,
+             kategori = ?, foto = ?, harga_beli = ?, harga_jual = ?, stok = ?, stok_minimum = ?, rak = ?, satuan = ?
          WHERE id = ?'
     );
     $stmt->execute([
         $input['kategori_id'],
         $input['kode_barang'],
+        $input['kode_barang'],
+        $input['barcode'] !== '' ? $input['barcode'] : null,
         $input['nama_barang'],
+        $input['nama_barang'],
+        $input['merek'] !== '' ? $input['merek'] : null,
         $kategoriNama,
+        $fotoPath,
         $nilai['harga_beli'],
         $nilai['harga_jual'],
         $nilai['stok'],
+        $nilai['stok_minimum'],
+        $input['rak'] !== '' ? $input['rak'] : null,
         $input['satuan'],
         $id,
     ]);
@@ -97,7 +120,7 @@ function barang_update(int $id, array $input, array $nilai, string $kategoriNama
  * @param array<string, mixed> $nilai
  * @return array{error: string|null}
  */
-function barang_simpan_baru(array $input, array $nilai): array
+function barang_simpan_baru(array $input, array $nilai, ?string $fotoPath = null): array
 {
     try {
         $kategoriRow = barang_form_kategori((int)$input['kategori_id']);
@@ -105,17 +128,12 @@ function barang_simpan_baru(array $input, array $nilai): array
             return ['error' => 'Kategori tidak valid. Pilih kategori yang tersedia.'];
         }
 
-        barang_insert($input, $nilai, (string)$kategoriRow['nama']);
+        barang_insert($input, $nilai, (string)$kategoriRow['nama'], $fotoPath);
 
         return ['error' => null];
     } catch (PDOException $ex) {
         return [
-            'error' => barang_error_message(
-                (string)$ex->getCode(),
-                'simpan',
-                (string)$input['kode_barang'],
-                $ex->getMessage()
-            ),
+            'error' => barang_error_message((string)$ex->getCode(), 'simpan'),
         ];
     }
 }
@@ -127,7 +145,7 @@ function barang_simpan_baru(array $input, array $nilai): array
  * @param array<string, mixed> $nilai
  * @return array{error: string|null}
  */
-function barang_perbarui(int $id, array $input, array $nilai): array
+function barang_perbarui(int $id, array $input, array $nilai, ?string $fotoPath = null): array
 {
     try {
         if (barang_kode_dipakai((string)$input['kode_barang'], $id)) {
@@ -142,17 +160,12 @@ function barang_perbarui(int $id, array $input, array $nilai): array
             return ['error' => 'Kategori tidak valid. Pilih kategori yang tersedia.'];
         }
 
-        barang_update($id, $input, $nilai, (string)$kategoriRow['nama']);
+        barang_update($id, $input, $nilai, (string)$kategoriRow['nama'], $fotoPath);
 
         return ['error' => null];
     } catch (PDOException $ex) {
         return [
-            'error' => barang_error_message(
-                (string)$ex->getCode(),
-                'perbarui',
-                (string)$input['kode_barang'],
-                $ex->getMessage()
-            ),
+            'error' => barang_error_message((string)$ex->getCode(), 'perbarui'),
         ];
     }
 }

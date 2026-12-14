@@ -1,0 +1,468 @@
+/* ==========================================================================
+   AMANAH STORE - RESPONSIVE ENHANCEMENTS
+   Mobile-first base lives in global.css + pos-ui.css.
+   This layer adds:
+     - small-phone refinements          (<= 380px)
+     - tablet / POS landscape widths     (641px - 1023px)
+     - true desktop layout with sidebar  (>= 1024px)
+   ========================================================================== */
+
+/* Right-hand action stack on the settings page (mobile: simple stack) */
+.settings-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   SMALL PHONES
+   ========================================================================== */
+@media (max-width: 380px) {
+    .top-bar {
+        padding: 12px 14px;
+    }
+
+    .page-body {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    /* 4 quick actions become a comfortable 2x2 grid */
+    .quick-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .unit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .more-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-val {
+        font-size: 17px;
+    }
+
+    .btn-fab {
+        padding: 10px 16px;
+        font-size: 12.5px;
+    }
+}
+
+/* ==========================================================================
+   TABLET / POS LANDSCAPE
+   ========================================================================== */
+@media (min-width: 641px) and (max-width: 1023px) {
+    .app-shell,
+    .app-shell.app-shell-wide {
+        max-width: 760px;
+        padding-bottom: 96px;
+    }
+
+    .bottom-nav,
+    .app-shell.app-shell-wide .bottom-nav {
+        max-width: 760px;
+    }
+
+    .page-body {
+        padding: 18px 22px 26px;
+        gap: 16px;
+    }
+
+    .top-bar {
+        padding: 15px 22px;
+    }
+
+    .ui-card {
+        padding: 18px;
+    }
+
+    .prod-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quick-4 {
+        gap: 10px;
+    }
+
+    .bar-chart {
+        height: 170px;
+    }
+}
+
+/* ==========================================================================
+   DESKTOP
+   ========================================================================== */
+@media (min-width: 1024px) {
+    /* App shell becomes a dashboard: nav rail + content column */
+    .app-shell,
+    .app-shell.app-shell-wide {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-items: start;
+        max-width: 1440px;
+        min-height: 100vh;
+        padding-bottom: 0;
+        border-left: 1px solid var(--border-light);
+        border-right: 1px solid var(--border-light);
+        box-shadow: 0 0 60px rgba(28, 28, 15, 0.08);
+    }
+
+    .top-bar {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 18px 28px;
+        z-index: 30;
+    }
+
+    .page-body {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 22px 28px 44px;
+        gap: 18px;
+    }
+
+    /* Bottom navigation turns into a persistent left rail */
+    .bottom-nav,
+    .app-shell.app-shell-wide .bottom-nav {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        width: auto;
+        max-width: none;
+        height: 100vh;
+        margin: 0;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 6px;
+        background: var(--bg-card);
+        border-top: 0;
+        border-right: 1px solid var(--border-light);
+        box-shadow: none;
+    }
+
+    .bottom-nav::before {
+        content: "Amanah Store";
+        display: block;
+        padding: 0 14px 18px;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--text-main);
+        letter-spacing: -0.2px;
+    }
+
+    .nav-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .nav-icon-wrap {
+        padding: 0;
+    }
+
+    .nav-item.active .nav-icon-wrap {
+        background: transparent;
+    }
+
+    /* "Lainnya" becomes a centered dialog instead of a bottom sheet */
+    .more-modal-backdrop {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .more-modal-sheet {
+        max-width: 620px;
+        border-radius: 22px;
+        padding: 24px;
+    }
+
+    .bar-chart {
+        height: 190px;
+    }
+
+    .prod-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 14px;
+    }
+
+    /* ------------------------------------------------------------------
+       DASHBOARD: 2-column composition
+       ------------------------------------------------------------------ */
+    .page-dashboard .page-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .page-dashboard .page-body > :nth-child(1) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .page-dashboard .page-body > :nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .page-dashboard .page-body > :nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .page-dashboard .page-body > :nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .page-dashboard .page-body > :nth-child(5) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .page-dashboard .page-body > :nth-child(6) {
+        grid-column: 1 / -1;
+        grid-row: 4;
+    }
+
+    /* ------------------------------------------------------------------
+       KASIR: product catalog left, checkout sticky right
+       ------------------------------------------------------------------ */
+    .page-kasir .page-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+        grid-template-rows: auto auto auto auto;
+        gap: 14px 20px;
+        align-items: start;
+    }
+
+    .page-kasir .page-body > #kasirMsg {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .page-kasir .page-body > .search-box {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .page-kasir .page-body > .chip-row {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .page-kasir #productList {
+        grid-column: 1;
+        grid-row: 4;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 8px;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-right: 0 !important;
+    }
+
+    .page-kasir .checkout-sheet {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        position: sticky;
+        top: 92px;
+    }
+
+    /* ------------------------------------------------------------------
+       KASBON: list left, form sticky right
+       ------------------------------------------------------------------ */
+    .page-kasbon .page-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .page-kasbon .page-body > .alert-box,
+    .page-kasbon .page-body > .stats-2x2,
+    .page-kasbon .page-body > .chip-row {
+        grid-column: 1 / -1;
+    }
+
+    .page-kasbon .kasbon-list {
+        grid-column: 1;
+    }
+
+    .page-kasbon .kasbon-form {
+        grid-column: 2;
+        position: sticky;
+        top: 92px;
+    }
+
+    /* ------------------------------------------------------------------
+       LAPORAN: summary + profit, chart + payment, history full width
+       ------------------------------------------------------------------ */
+    .page-laporan .page-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .page-laporan .page-body > .chip-row,
+    .page-laporan .page-body > .report-filter,
+    .page-laporan .page-body > .report-period,
+    .page-laporan .page-body > .report-history,
+    .page-laporan .page-body > .btn-primary {
+        grid-column: 1 / -1;
+    }
+
+    .page-laporan .stats-2x2 {
+        grid-column: 1;
+    }
+
+    /* Without the owner-only profit card, let the summary span both columns */
+    .page-laporan .page-body:not(:has(.report-profit)) .stats-2x2 {
+        grid-column: 1 / -1;
+    }
+
+    .page-laporan .report-profit {
+        grid-column: 2;
+    }
+
+    .page-laporan .report-chart {
+        grid-column: 1;
+    }
+
+    .page-laporan .report-payment {
+        grid-column: 2;
+    }
+
+    /* ------------------------------------------------------------------
+       PENGATURAN: form left, backup/actions right
+       ------------------------------------------------------------------ */
+    .page-pengaturan .page-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .page-pengaturan .page-body > .alert-box,
+    .page-pengaturan .settings-banner,
+    .page-pengaturan .settings-tabs {
+        grid-column: 1 / -1;
+    }
+
+    .page-pengaturan .settings-form {
+        grid-column: 1;
+    }
+
+    .page-pengaturan .settings-side {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+    }
+
+    /* ------------------------------------------------------------------
+       FORM PAGES (tambah/edit barang): two balanced columns
+       ------------------------------------------------------------------ */
+    .page-form .page-body {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .page-form .page-body > form {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .page-form .page-body > form > section {
+        margin-bottom: 0 !important;
+    }
+
+    .page-form .page-body > form > section:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .page-form .page-body > form > section:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .page-form .page-body > form > section:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .page-form .page-body > form > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* ------------------------------------------------------------------
+       SIMPLE LIST / SINGLE-CARD PAGES: readable max width
+       ------------------------------------------------------------------ */
+    .page-stok .page-body,
+    .page-riwayat .page-body,
+    .page-barang-masuk .page-body {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .page-barang-masuk .page-body > form.ui-card {
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .page-riwayat .riwayat-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+    }
+}
+
+/* ==========================================================================
+   COMPACT DESKTOP (1024px - 1199px)
+   Slightly narrower rail and forgiving grids so 1024px laptops stay readable.
+   ========================================================================== */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .app-shell,
+    .app-shell.app-shell-wide {
+        grid-template-columns: 208px minmax(0, 1fr);
+    }
+
+    .top-bar {
+        padding: 16px 20px;
+    }
+
+    .page-body {
+        padding: 20px 20px 40px;
+    }
+
+    .page-dashboard .page-body {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    .page-dashboard .quick-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

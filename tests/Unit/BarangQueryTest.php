@@ -24,23 +24,46 @@ final class BarangQueryTest extends TestCase
 
         $this->assertSame('', $filter['cari']);
         $this->assertSame('', $filter['kategori']);
+        $this->assertSame(0, $filter['kategori_id']);
+        $this->assertSame('all', $filter['status']);
+        $this->assertSame('terbaru', $filter['sort']);
+    }
+
+    public function testFilterInputSanitizesEnumValues(): void
+    {
+        $filter = barang_filter_input(['status' => 'ngawur', 'sort' => 'ngawur']);
+
+        $this->assertSame('all', $filter['status']);
+        $this->assertSame('terbaru', $filter['sort']);
     }
 
     public function testFilterQueryWithoutFilters(): void
     {
-        $query = barang_filter_query('', '');
+        $query = barang_filter_query(barang_filter_input([]));
 
-        $this->assertSame('SELECT * FROM barang WHERE 1=1 ORDER BY id DESC', $query['sql']);
+        $this->assertStringContainsString('FROM barang b', $query['sql']);
+        $this->assertStringContainsString('ORDER BY b.id DESC', $query['sql']);
         $this->assertSame([], $query['params']);
     }
 
     public function testFilterQueryWithSearchAndKategori(): void
     {
-        $query = barang_filter_query('beras', 'Sembako');
+        $query = barang_filter_query(barang_filter_input(['cari' => 'beras', 'kategori_id' => '3']));
 
-        $this->assertStringContainsString(' AND (kode_barang LIKE ? OR nama_barang LIKE ?)', $query['sql']);
-        $this->assertStringContainsString(' AND kategori = ?', $query['sql']);
-        $this->assertSame(['%beras%', '%beras%', 'Sembako'], $query['params']);
+        $this->assertStringContainsString('ILIKE ?', $query['sql']);
+        $this->assertStringContainsString(' AND b.kategori_id = ?', $query['sql']);
+        $this->assertSame(['%beras%', '%beras%', '%beras%', '%beras%', 3], $query['params']);
+    }
+
+    public function testFilterQueryStatusMenipisAndSort(): void
+    {
+        $query = barang_filter_query(barang_filter_input(['status' => 'menipis', 'sort' => 'stok_asc']));
+
+        $this->assertStringContainsString(
+            'b.stok <= (CASE WHEN b.stok_minimum > 0 THEN b.stok_minimum ELSE ' . STOK_MINIMUM_DEFAULT,
+            $query['sql']
+        );
+        $this->assertStringContainsString('ORDER BY b.stok ASC', $query['sql']);
     }
 
     public function testStatistikCountsStokAndKritis(): void
@@ -79,7 +102,7 @@ final class BarangQueryTest extends TestCase
     {
         $notifikasi = barang_pesan(['error' => 'akses_ditolak']);
 
-        $this->assertSame('Aksi ditolak: hanya Owner yang berhak melakukan tindakan tersebut.', $notifikasi['pesan']);
+        $this->assertSame('Aksi ditolak: hanya Owner yang berhak.', $notifikasi['pesan']);
         $this->assertSame('err', $notifikasi['tipe']);
     }
 
@@ -89,5 +112,18 @@ final class BarangQueryTest extends TestCase
 
         $this->assertSame('', $notifikasi['pesan']);
         $this->assertSame('ok', $notifikasi['tipe']);
+    }
+
+    public function testBuildStokUrlMembuangFilterDefault(): void
+    {
+        $_GET = ['cari' => 'beras'];
+
+        $this->assertSame('barang.php?cari=beras&sort=terbaru', barang_build_stok_url());
+        $this->assertSame(
+            'barang.php?cari=beras&status=menipis&sort=terbaru',
+            barang_build_stok_url(['status' => 'menipis'])
+        );
+
+        $_GET = [];
     }
 }
